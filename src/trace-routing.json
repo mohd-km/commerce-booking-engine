@@ -1,0 +1,67 @@
+{
+  "encoding": "o200k_base",
+  "baselineTokens": 986,
+  "tools": {
+    "swiggy-instamart": "search_catalog",
+    "bigbasket": "search_catalog",
+    "cleartrip": "search_flight",
+    "swiggy-dineout": "search_tables",
+    "justdial": "search_provider",
+    "swiggy-food": "search_menu",
+    "swiggy-scenes": "search_events",
+    "zomato": "search_menu",
+    "zepto": "search_catalog",
+    "tata1mg": "search_catalog",
+    "godaddy": "search_domains",
+    "namecheap": "search_domains",
+    "hostinger": "list_hosting",
+    "cloudflare": "list_zones",
+    "atlys": "lookup_visa",
+    "olx": "search_listings",
+    "cars24": "search_vehicles",
+    "zoomcar": "search_rentals",
+    "indmoney": "search_assets",
+    "policybazaar": "search_plans",
+    "district": "search_events",
+    "shopify": "search_products",
+    "porter": "estimate_delivery",
+    "shiprocket": "estimate_shipping",
+    "delhivery": "estimate_shipping",
+    "maps": "search_places",
+    "serpapi": "search_web",
+    "apify": "search_actors",
+    "apollo": "search_companies",
+    "hunter": "search_domains"
+  },
+  "routes": {
+    "groceries": {
+      "command": "Compare groceries in Bengaluru.",
+      "connectors": [
+        "swiggy-instamart",
+        "bigbasket"
+      ],
+      "schemaTokens": 70
+    },
+    "flight": {
+      "command": "Find a flight from Bengaluru to Delhi.",
+      "connectors": [
+        "cleartrip"
+      ],
+      "schemaTokens": 35
+    },
+    "dining": {
+      "command": "Find a dining reservation for two in Bengaluru.",
+      "connectors": [
+        "swiggy-dineout"
+      ],
+      "schemaTokens": 38
+    },
+    "service": {
+      "command": "Find an AC repair provider in Bengaluru.",
+      "connectors": [
+        "justdial"
+      ],
+      "schemaTokens": 34
+    }
+  }
+}

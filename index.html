@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare full basket prices, test purchase rules, and recover an interrupted booking in a browser sandbox.">
+  <meta name="description" content="Follow a sample agent command through commerce connector routing, cost comparison, SQLite permission checks, and human payment handoff.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>Agentic Commerce &amp; Booking Engine</title>
   <script type="module" src="/src/main.js"></script>
 </head>
@@ -16,7 +16,7 @@
   <header class="mkm-topbar">
     <div class="mkm-topbar-inner">
       <div class="mkm-brand">
-        <span class="mkm-brand-mark"><img src="/favicon.png" alt="" width="24" height="24"></span>
+        <span class="mkm-brand-mark"><img src="/favicon.png?v=4" alt="" width="24" height="24"></span>
         <span class="mkm-brand-name">Agentic Commerce &amp; Booking Engine</span>
       </div>
       <a class="mkm-topbar-projects" href="https://www.mohammed-km.in/projects">
@@ -30,8 +30,8 @@
           <span class="mkm-secnav-slider" aria-hidden="true"></span>
           <a class="mkm-secnav-link is-active" href="#prototype" aria-current="location">Interactive Prototype</a>
           <a class="mkm-secnav-link" href="#how-it-works">How It Works</a>
-          <a class="mkm-secnav-link" href="#open-source">Open-Source Repository</a>
-          <a class="mkm-secnav-link" href="#personal-stack">Personal Stack</a>
+          <a class="mkm-secnav-link" href="#connected-tools">Connected Tools</a>
+          <a class="mkm-secnav-link" href="#open-source">Open-Source Repo</a>
         </div>
       </div>
     </nav>
@@ -39,141 +39,103 @@
   <main>
     <div class="showcase-hero">
       <div>
+        <div class="section-kicker">PORTFOLIO SHOWCASE</div>
         <h1>Agentic Commerce &amp; Booking Engine</h1>
-        <p>I wanted a commerce agent that could compare the full cost, check what it was allowed to do, and pick up a booking after a dropped reply. This tool brings those three steps together.</p>
-        <p class="hero-note">The prototype uses sample catalogs and bookings. The open-source edition runs on your computer with SQLite.</p>
-        <a class="showcase-button" href="#prototype">Try the prototype</a>
+        <p>I built a backend engine for agents to compare the full cost, check what they are allowed to do, and recover a booking after a dropped reply.</p>
+        <p class="hero-note">The open-source CLI and library run locally with SQLite.</p>
+        <a class="showcase-button" href="#prototype">Trace an agent command</a>
       </div>
-      <aside class="hero-ledger" aria-label="Sample booking decision">
-        <p class="ledger-label">Sample booking decision</p>
-        <dl>
-          <div><dt>Quoted total</dt><dd>₹380 <span>of ₹500 allowed</span></dd></div>
-          <div><dt>Confirmation reply</dt><dd>Interrupted</dd></div>
-          <div><dt>Recovery</dt><dd><strong>Existing receipt found</strong></dd></div>
-        </dl>
-      </aside>
     </div>
 
     <section id="prototype" data-mkm-section aria-labelledby="prototype-title" class="showcase-section">
       <div class="showcase-heading">
-        <h2 id="prototype-title">Interactive Prototype</h2>
-        <p>Compare a basket, change a mandate, or interrupt a booking and recover its original receipt.</p>
+        <h2 id="prototype-title">Agent command → backend engine trace</h2>
+        <p>Run a sample command through routing, quotes, policy and recovery. Uses fixture quotes, simulated SQLite decisions and browser checkpoints. No live calls or payments.</p>
       </div>
-      <div class="device-frame">
-        <div class="device-chrome" aria-hidden="true">
-          <div class="window-controls"><span></span><span></span><span></span></div>
-          <span class="window-address">Commerce workspace</span>
-          <span class="window-status">Sample mode</span>
-        </div>
-        <div class="device-screen">
-          <div class="prototype-tabs" role="tablist" aria-label="Prototype demos">
-            <button type="button" role="tab" id="select-basket" aria-controls="basket" aria-selected="true">Basket</button>
-            <button type="button" role="tab" id="select-mandate" aria-controls="mandate" aria-selected="false" tabindex="-1">Mandate</button>
-            <button type="button" role="tab" id="select-booking" aria-controls="booking" aria-selected="false" tabindex="-1">Booking</button>
-          </div>
-          <section id="basket" class="demo-section" role="tabpanel" aria-labelledby="select-basket">
-      <div class="section-head">
-        <div>
-          <h2 id="basket-title">Multi-store basket comparator</h2>
-          <p>Change quantities or switch to peak hours to see when splitting the basket pays.</p>
-        </div>
-        <label class="toggle"><input id="peak" type="checkbox"> Peak hours</label>
-      </div>
-      <div class="basket-grid">
-        <article class="panel catalog">
-          <h3>Sample catalog</h3>
-          <p class="note">Fictional Indian quick-commerce stores · prices per pack</p>
-          <div id="catalog"></div>
-        </article>
-        <article class="panel basket-result">
-          <h3>What you would pay</h3>
-          <div id="comparison" aria-live="polite"></div>
-        </article>
-      </div>
-      <details>
-        <summary>How the comparison works</summary>
-        <p>Each unit can go to any of the three stores. The engine prices every allocation, adds fees once per used store, and waives delivery only when that store’s subtotal reaches its own threshold. Ties favour fewer checkouts.</p>
-      </details>
-    </section>
-
-    <section id="mandate" class="demo-section" role="tabpanel" aria-labelledby="select-mandate" hidden>
-      <div class="section-head">
-        <div>
-          <h2 id="mandate-title">Spend &amp; mandate approval gate</h2>
-          <p>Set the agent’s limits, then run a sample request to see which rules decide its outcome.</p>
-        </div>
-      </div>
-      <div class="two-col">
-        <article class="panel">
-          <h3>Mandate rules</h3>
-          <form id="rules">
-            <div class="rule-numbers">
-              <label>Per-order cap (₹)<input name="cap" type="number" min="0" max="5000" step="1" value="500" required></label>
-              <label>Price-spike limit (%)<input name="spike" type="number" min="0" max="100" step="1" value="15" required></label>
-              <label>Duplicate window (min)<input name="duplicateWindow" type="number" min="0" max="1440" step="1" value="20" required></label>
+      <div class="engine-trace">
+        <form class="trace-input" id="trace-form">
+          <div class="trace-parameters">
+            <label>Agent intent
+              <select id="trace-intent">
+                <option value="groceries">Groceries</option>
+                <option value="flight">Flight</option>
+                <option value="dining">Dining</option>
+                <option value="service">Local Service</option>
+              </select>
+            </label>
+            <label>Fees
+              <select id="trace-fees">
+                <option value="standard">Standard Fees</option>
+                <option value="peak">Peak Surge</option>
+              </select>
+            </label>
+            <div class="trace-cap">
+              <label for="trace-cap">Spend Cap <output id="trace-cap-value" for="trace-cap">₹6,000</output></label>
+              <input id="trace-cap" type="range" min="200" max="10000" step="1" value="6000">
+              <div aria-hidden="true"><span>₹200</span><span>₹10,000</span></div>
             </div>
-            <fieldset>
-              <legend>Category rules</legend>
-              <div id="categories" class="category-rules"></div>
-            </fieldset>
-          </form>
-        </article>
-        <article class="panel">
-          <h3>Test a request</h3>
-          <label class="scenario-label" for="scenario">Scenario</label>
-          <div class="scenario-controls">
-            <select id="scenario"></select>
-            <button type="submit" form="rules" class="primary">Run gate</button>
           </div>
-          <div id="decision" aria-live="polite"></div>
-        </article>
-      </div>
-      <details>
-        <summary>How the gate decides</summary>
-        <p>A block overrides a flag. Flags require approval before execution. The spend cap includes all fees. Price increases are measured from the reference quote. A repeat at or inside the configured window is blocked. Set the window to zero to disable the repeat rule.</p>
-      </details>
-    </section>
+          <p id="trace-command" class="trace-command"></p>
+          <fieldset id="trace-basket" class="trace-basket">
+            <legend>Basket payload</legend>
+            <div id="trace-items"></div>
+          </fieldset>
+        </form>
 
-    <section id="booking" class="demo-section" role="tabpanel" aria-labelledby="select-booking" hidden>
-      <div class="section-head">
-        <div>
-          <h2 id="booking-title">Resumable booking state machine</h2>
-          <p>Hold a sample dinner slot. Pause midway or drop the confirmation reply, then resume from the saved checkpoint.</p>
+        <div class="trace-controls">
+          <button type="submit" form="trace-form" id="trace-run" class="primary">Run</button>
+          <button type="button" id="trace-step">Step</button>
+          <button type="button" id="trace-reset">Reset</button>
+          <p id="trace-progress" role="status">Ready · 0 of 4 stages</p>
         </div>
-      </div>
-      <div class="two-col">
-        <article class="panel">
-          <h3>Reservation workflow</h3>
-          <label class="scenario-label" for="slot">Sample slot</label>
-          <select id="slot"></select>
-          <ol id="steps" class="workflow"></ol>
-          <label class="toggle confirm-toggle"><input id="lose-reply" type="checkbox"> Interrupt confirmation reply</label>
-          <div class="booking-controls">
-            <button id="advance" class="primary" type="button">Find slot</button>
-            <button id="pause" type="button">Pause</button>
-            <button id="reset" type="button">New booking</button>
+
+        <div id="trace-quotes" class="trace-quotes" aria-label="Live quote comparison"></div>
+
+        <fieldset class="trace-policy">
+          <legend>Policy stress test</legend>
+          <div class="trace-policy-inputs">
+            <label>Max Price-Spike %
+              <input type="number" id="trace-spike" min="0" max="100" step="1" value="3">
+            </label>
+            <label>Duplicate-Order Window (min)
+              <input type="number" id="trace-window" min="0" max="120" step="1" value="15">
+            </label>
           </div>
-          <p class="note" id="storage-note"></p>
-        </article>
-        <article class="panel">
-          <h3>Saved checkpoint</h3>
-          <div id="checkpoint" aria-live="polite"></div>
-          <h4>Activity</h4>
-          <ol id="booking-log" class="activity"></ol>
-        </article>
-      </div>
-      <details>
-        <summary>Why a retry does not double-book</summary>
-        <p>The simulation records the reservation under one stable booking key. If the reply is lost, Resume looks up that key and reads the existing receipt. The checkpoint and simulated provider receipt are saved together in this browser.</p>
-      </details>
-    </section>
+          <div class="trace-buttons" id="trace-faults" aria-label="Fault injection">
+            <button type="button" data-fault="duplicate" aria-pressed="false">Replay duplicate request</button>
+            <button type="button" data-fault="surge" aria-pressed="false">Inject Rs 180 surge</button>
+            <button type="button" data-fault="pay" aria-pressed="false">Attempt auto-pay</button>
+          </div>
+          <p id="trace-verdict" class="trace-verdict" role="status"><span class="trace-status"></span> <span></span></p>
+        </fieldset>
+
+        <ol class="trace-stages" aria-label="Backend stages">
+          <li><details id="trace-routing-stage"><summary>MCP routing <span></span></summary><p></p><pre aria-label="MCP routing JSON"></pre></details></li>
+          <li><details id="trace-quotes-stage"><summary>Parallel provider calls <span></span></summary><p></p><pre aria-label="Provider calls JSON"></pre></details></li>
+          <li><details id="trace-gate-stage"><summary>SQLite mandate &amp; idempotency <span></span></summary><p></p><pre aria-label="SQLite gate JSON"></pre></details></li>
+          <li><details id="trace-handoff-stage"><summary>Checkpointed handoff <span></span></summary><p></p><pre aria-label="Checkpoint JSON"></pre></details></li>
+        </ol>
+
+        <div id="trace-recovery" class="trace-recovery" hidden>
+          <h3>Crash &amp; resume</h3>
+          <p id="trace-recovery-status" role="status"></p>
+          <dl class="trace-counters">
+            <div><dt>Retry clicks</dt><dd id="trace-retry-count">0</dd></div>
+            <div><dt>confirmation_attempts</dt><dd id="trace-attempt-count">1</dd></div>
+          </dl>
+          <div class="trace-buttons">
+            <button type="button" id="trace-crash">Simulate Crash / Reload</button>
+            <button type="button" id="trace-retry">Hammer Retry</button>
+            <button type="button" id="trace-resume">Resume from SQLite Checkpoint</button>
+            <button type="button" id="trace-paid">Mark Paid</button>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="how-it-works" data-mkm-section aria-labelledby="architecture-title" class="showcase-section">
       <div class="showcase-heading">
-        <h2 id="architecture-title">How It Works</h2>
+        <div><div class="section-kicker">HOW IT WORKS</div><h2 id="architecture-title">Three steps from request to receipt</h2></div>
         <p>Search providers when a request needs them. Save a decision before an action and verify the outcome before retrying.</p>
       </div>
       <ol class="architecture-flow">
@@ -195,50 +157,58 @@
       </ol>
     </section>
 
-    <section id="open-source" data-mkm-section aria-labelledby="source-title" class="showcase-section">
-      <div class="showcase-heading">
-        <h2 id="source-title">Open-Source Repository</h2>
-        <p>The standalone MIT edition includes the SQLite gate, the catalog interfaces and a command-line demo. It runs locally on Node.js 22.13 or newer.</p>
-      </div>
-      <div class="source-grid">
-        <div class="terminal">
-          <div class="terminal-heading"><span>Run locally</span><button type="button" id="copy-quickstart" hidden>Copy commands</button></div>
-          <pre><code id="quickstart">git clone https://github.com/mohd-km/commerce-booking-engine.git
-cd commerce-booking-engine
-npm ci
-npm test
-npm run demo</code></pre>
-          <p id="copy-status" class="note" role="status"></p>
-        </div>
-        <div class="source-notes">
-          <h3>What ships</h3>
-          <dl>
-            <div><dt>SQLite gate</dt><dd>Runs, scoped mandates, action reservations and reconciliation.</dd></div>
-            <div><dt>Catalog adapters</dt><dd>Fixture stores and a caller-supplied MCP search adapter.</dd></div>
-            <div><dt>CLI</dt><dd>Compare catalogs, audit local state and replay a sample interruption.</dd></div>
-          </dl>
-        </div>
-      </div>
-      <a class="showcase-button" href="https://github.com/mohd-km/commerce-booking-engine">View open-source code on GitHub <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section id="personal-stack" data-mkm-section aria-labelledby="stack-title" class="showcase-section">
-      <div class="showcase-heading">
-        <h2 id="stack-title">Personal Stack</h2>
-        <p>I use the same pattern across my tools. Keep the request, the permission and the outcome together so I can see what happened.</p>
-      </div>
-      <div class="stack-grid">
-        <a class="stack-card" href="https://brain.mohammed-km.in/">
-          <h3>Digital Brain Architecture <span aria-hidden="true">↗</span></h3>
-          <p>Follow how a request reaches the right tool with the context it needs.</p>
-        </a>
-        <a class="stack-card" href="https://hub.mohammed-km.in/">
-          <h3>Memory Hub <span aria-hidden="true">↗</span></h3>
-          <p>See how requests, approvals and in-progress work stay visible.</p>
-        </a>
-      </div>
-    </section>
+    <section id="connected-tools" class="voice-bottom-ecosystem" aria-label="Connected tools and open-source code" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid rgb(226, 232, 240);">
+<div style="margin-bottom: 28px;">
+<h2 style="font-family: Caudex, Georgia, serif; font-size: 24px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 8px;">Connected Digital Brain Tools</h2>
+<p style="font-size: 15px; line-height: 1.6; color: rgb(71, 85, 105); margin: 0px 0px 18px; max-width: 680px;">The Commerce Engine connects catalog search, purchase approvals, and booking recovery to the same tools I use to route requests and track outcomes.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+<div style="padding: 16px; border-width: 3px 1px 1px; border-style: solid; border-color: rgb(29, 78, 216) rgb(226, 232, 240) rgb(226, 232, 240); border-image: none; border-radius: 12px; background: rgb(255, 255, 255); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+<div>
+<h3 style="font-family: Caudex, Georgia, serif; font-size: 17px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 6px;">Digital Brain Architecture</h3>
+<p style="font-size: 13.5px; line-height: 1.55; color: rgb(71, 85, 105); margin: 0px;">Portable Markdown memory and multi-surface routing.</p>
+</div>
+<div>
+<a href="https://brain.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: rgb(29, 78, 216); color: rgb(255, 255, 255); font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a>
+</div>
+</div>
+<div style="padding: 16px; border-width: 3px 1px 1px; border-style: solid; border-color: rgb(217, 119, 6) rgb(226, 232, 240) rgb(226, 232, 240); border-image: none; border-radius: 12px; background: rgb(255, 255, 255); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+<div>
+<h3 style="font-family: Caudex, Georgia, serif; font-size: 17px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 6px;">Personal Agent Memory Hub</h3>
+<p style="font-size: 13.5px; line-height: 1.55; color: rgb(71, 85, 105); margin: 0px;">Daily tasks, five inline approvals, and background runs.</p>
+</div>
+<div>
+<a href="https://hub.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: rgb(217, 119, 6); color: rgb(255, 255, 255); font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a>
+</div>
+</div>
+<div style="padding: 16px; border-width: 3px 1px 1px; border-style: solid; border-color: rgb(2, 132, 199) rgb(226, 232, 240) rgb(226, 232, 240); border-image: none; border-radius: 12px; background: rgb(255, 255, 255); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+<div>
+<h3 style="font-family: Caudex, Georgia, serif; font-size: 17px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 6px;">Telegram Agent Control Desk</h3>
+<p style="font-size: 13.5px; line-height: 1.55; color: rgb(71, 85, 105); margin: 0px;">Mobile chat front door with inline Approve and Decline.</p>
+</div>
+<div>
+<a href="https://telegram.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: rgb(2, 132, 199); color: rgb(255, 255, 255); font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a>
+</div>
+</div>
+<div style="padding: 16px; border-width: 3px 1px 1px; border-style: solid; border-color: rgb(79, 70, 229) rgb(226, 232, 240) rgb(226, 232, 240); border-image: none; border-radius: 12px; background: rgb(255, 255, 255); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+<div>
+<h3 style="font-family: Caudex, Georgia, serif; font-size: 17px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 6px;">Multi-Node Agent Engine</h3>
+<p style="font-size: 13.5px; line-height: 1.55; color: rgb(71, 85, 105); margin: 0px;">Complexity routing, failover, and PC + cloud workers.</p>
+</div>
+<div>
+<a href="https://engine.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: rgb(79, 70, 229); color: rgb(255, 255, 255); font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a>
+</div>
+</div>
+</div>
+</div>
+<div id="open-source" data-mkm-section="true" style="padding: 24px; border-radius: 14px; background: rgb(240, 253, 250); border: 1px solid rgb(153, 246, 228); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<div style="max-width: 620px;">
+<h2 style="font-family: Caudex, Georgia, serif; font-size: 21px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 6px;">Run the Commerce Engine Yourself</h2>
+<p style="font-size: 14.5px; line-height: 1.6; color: rgb(51, 65, 85); margin: 0px;">The standalone engine runs locally with SQLite. Compare sample catalogs and check a purchase against its mandate before committing. After an interrupted booking, reconcile the saved attempt before trying again.</p>
+</div>
+<a href="https://github.com/mohd-km/commerce-booking-engine" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 9px; background: rgb(15, 118, 110); color: rgb(255, 255, 255); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;">View Open-Source Code on GitHub</a>
+</div>
+</section>
   </main>
-  <noscript><p class="noscript">Turn on JavaScript to run the prototype.</p></noscript>
+  <noscript><p class="noscript">Turn on JavaScript to run the backend trace.</p></noscript>
 </body>
 </html>

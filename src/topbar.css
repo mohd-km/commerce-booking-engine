@@ -106,8 +106,14 @@
   outline: none;
 }
 @media (max-width: 640px) {
-  .mkm-topbar-projects { padding: 5px 10px; font-size: 12px; gap: 5px; }
+  .mkm-topbar-projects {
+    padding: 5px 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
 }
+
+/* Canonical in-page section-jump navigation bar (3 Dec 2026) */
 /* Canonical in-page segmented menu slider (MKM editorial design signature, 3 Dec 2026) */
 .mkm-secnav {
   border-top: 1px solid #e5e5e3;
@@ -125,9 +131,6 @@
   -webkit-overflow-scrolling: touch;
 }
 .mkm-secnav-inner::-webkit-scrollbar { display: none; }
-@media (max-width: 640px) {
-  .mkm-secnav-inner { padding: 8px 16px; }
-}
 .mkm-secnav-track {
   position: relative;
   display: inline-flex;
@@ -220,4 +223,19 @@
   }
 }
 html { scroll-behavior: smooth; }
-[data-mkm-section], section[id] { scroll-margin-top: 124px; }
+[data-mkm-section], section[id] { scroll-margin-top: 112px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mkm-secnav-slider { transition: none; }
+}
+
+html { scroll-padding-top: var(--mkm-secnav-extra-offset, 0px); }
+
+.mkm-topbar-inner { flex-wrap: nowrap !important; }
+.mkm-brand { flex: 1 1 auto; min-width: 0; }
+.mkm-topbar-projects { margin-left: auto; flex-shrink: 0; }
+@media (max-width: 640px) {
+  .mkm-topbar-inner { gap: 10px !important; padding: 10px 14px; }
+  .mkm-brand-name { font-size: 17px; line-height: 1.2; }
+}
