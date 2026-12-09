@@ -1,15 +1,35 @@
 {
   "name": "commerce-booking-engine",
-  "version": "1.0.0",
-  "private": true,
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node bin/commerce.js help",
+    "setup": "node bin/commerce.js setup",
+    "demo": "node bin/commerce.js demo"
   },
   "devDependencies": {
     "vite": "^6.4.3"
-  }
+  },
+  "description": "Local SQLite mandate gate and multi-store comparison tools for commerce agents",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "commerce": "bin/commerce.js"
+  },
+  "exports": {
+    ".": "./lib/state.cjs",
+    "./catalog": "./lib/catalog.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "src/engine.js",
+    "docs/screenshot-desktop.png"
+  ]
 }
