@@ -1,5 +1,6 @@
 import './topbar.css';
 import './styles.css';
+import './typography.css';
 import { stores, products, compareBasket, evaluateMandate, scenarios, bookingSteps, slots, newBooking, bookingTransition } from './engine.js';
 
 const byId = id => document.getElementById(id);
