@@ -226,18 +226,69 @@ window.addEventListener('storage', event => {
   }
 });
 
+const tabs = [...document.querySelectorAll('.prototype-tabs [role="tab"]')];
+
+function selectDemo(tab, remember = false) {
+  for (const candidate of tabs) {
+    const active = candidate === tab;
+    candidate.setAttribute('aria-selected', String(active));
+    candidate.tabIndex = active ? 0 : -1;
+    byId(candidate.getAttribute('aria-controls')).hidden = !active;
+  }
+  if (remember) history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+}
+
+for (const [index, tab] of tabs.entries()) {
+  tab.addEventListener('click', () => selectDemo(tab, true));
+  tab.addEventListener('keydown', event => {
+    const offsets = { ArrowLeft: -1, ArrowRight: 1 };
+    const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1)
+      : offsets[event.key] ? tabs[(index + offsets[event.key] + tabs.length) % tabs.length] : null;
+    if (!next) return;
+    event.preventDefault();
+    selectDemo(next, true);
+    next.focus();
+  });
+}
+
+function syncDemoHash() {
+  const match = tabs.find(tab => tab.getAttribute('aria-controls') === location.hash.slice(1));
+  if (match) {
+    selectDemo(match);
+    requestAnimationFrame(() => byId(match.getAttribute('aria-controls')).scrollIntoView());
+  }
+}
+window.addEventListener('hashchange', syncDemoHash);
+syncDemoHash();
+
+const copy = byId('copy-quickstart');
+if (navigator.clipboard) {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(byId('quickstart').textContent);
+      byId('copy-status').textContent = 'Commands copied.';
+    } catch {
+      byId('copy-status').textContent = 'Select the commands to copy them.';
+    }
+  });
+}
+
 const header = document.querySelector('.mkm-topbar');
 const track = document.querySelector('.mkm-secnav-track');
 const slider = track.querySelector('.mkm-secnav-slider');
 const links = [...track.querySelectorAll('a')];
 const sections = links.map(link => byId(link.hash.slice(1)));
 let active = -1;
+let requested = links.findIndex(link => link.hash === location.hash);
 let scheduled = false;
 function syncNavigation() {
   scheduled = false;
   const headerBottom = header.getBoundingClientRect().bottom;
   const last = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  const index = last ? sections.length - 1 : Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= headerBottom + 32));
+  const current = Math.max(0, sections.findLastIndex(section =>
+    section.getBoundingClientRect().top <= headerBottom + 32));
+  const index = last ? (requested >= current ? requested : sections.length - 1) : current;
   if (index !== active) {
     active = index;
     links.forEach((link, i) => {
@@ -260,7 +311,26 @@ function scheduleNavigation() {
   }
 }
 
+function inspectHash() {
+  requested = links.findIndex(link => link.hash === location.hash);
+  scheduleNavigation();
+}
+
+function followReadingPosition() {
+  if (requested === -1) return;
+  requested = -1;
+  scheduleNavigation();
+}
+
+window.addEventListener('hashchange', inspectHash);
 window.addEventListener('scroll', scheduleNavigation, { passive: true });
+window.addEventListener('wheel', followReadingPosition, { passive: true });
+window.addEventListener('touchmove', followReadingPosition, { passive: true });
+window.addEventListener('keydown', event => {
+  if (event.target === document.body && ['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', ' '].includes(event.key)) {
+    followReadingPosition();
+  }
+});
 const headerObserver = new ResizeObserver(() => {
   document.documentElement.style.setProperty('--header-jump', `${header.offsetHeight + 14}px`);
   scheduleNavigation();
