@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare full basket prices, test purchase rules, and recover an interrupted booking in a browser sandbox.">
+  <meta name="description" content="Follow a sample agent command through commerce connector routing, cost comparison, SQLite permission checks, and human payment handoff.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="/favicon.png?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,125 +41,43 @@
       <div>
         <div class="section-kicker">PORTFOLIO SHOWCASE</div>
         <h1>Agentic Commerce &amp; Booking Engine</h1>
-        <p>I wanted a commerce agent that could compare the full cost, check what it was allowed to do, and pick up a booking after a dropped reply. This tool brings those three steps together.</p>
-        <p class="hero-note">The prototype uses sample catalogs and bookings. The open-source edition runs on your computer with SQLite.</p>
-        <a class="showcase-button" href="#prototype">Try the prototype</a>
+        <p>I built a backend engine for agents to compare the full cost, check what they are allowed to do, and recover a booking after a dropped reply.</p>
+        <p class="hero-note">The open-source CLI and library run locally with SQLite.</p>
+        <a class="showcase-button" href="#prototype">Trace an agent command</a>
       </div>
     </div>
 
     <section id="prototype" data-mkm-section aria-labelledby="prototype-title" class="showcase-section">
       <div class="showcase-heading">
-        <div><div class="section-kicker">INTERACTIVE PROTOTYPE</div><h2 id="prototype-title">Compare, approve and resume</h2></div>
-        <p>Compare a basket, change a mandate, or interrupt a booking and recover its original receipt.</p>
+        <h2 id="prototype-title">Agent command → backend engine trace</h2>
+        <p>Follow one command through four backend stages. This browser simulation uses sample data. It makes no provider calls and takes no payments.</p>
       </div>
-      <div class="device-frame">
-        <div class="device-chrome" aria-hidden="true">
-          <div class="window-controls"><span></span><span></span><span></span></div>
-          <span class="window-address">Commerce workspace</span>
-          <span class="window-status">Sample mode</span>
-        </div>
-        <div class="device-screen">
-          <div class="prototype-tabs" role="tablist" aria-label="Prototype demos">
-            <button type="button" role="tab" id="select-basket" aria-controls="basket" aria-selected="true">Basket</button>
-            <button type="button" role="tab" id="select-mandate" aria-controls="mandate" aria-selected="false" tabindex="-1">Mandate</button>
-            <button type="button" role="tab" id="select-booking" aria-controls="booking" aria-selected="false" tabindex="-1">Booking</button>
+      <div class="engine-trace">
+        <form class="trace-input" id="trace-form">
+          <div>
+            <label for="trace-command">Agent command</label>
+            <select id="trace-command">
+              <option value="basket">Prepare groceries under ₹600</option>
+              <option value="duplicate">Repeat a grocery cart request</option>
+              <option value="cap">Commit over-cap groceries</option>
+              <option value="flight">Resume an interrupted flight</option>
+            </select>
           </div>
-          <section id="basket" class="demo-section" role="tabpanel" aria-labelledby="select-basket">
-      <div class="section-head">
-        <div>
-          <h2 id="basket-title">Multi-store basket comparator</h2>
-          <p>Change quantities or switch to peak hours to see when splitting the basket pays.</p>
+          <button type="submit" class="trace-run">Run trace</button>
+        </form>
+        <ol class="trace-stages" aria-label="Backend stages">
+          <li><button type="button" data-stage="0" disabled><span>01</span> MCP routing</button></li>
+          <li><button type="button" data-stage="1" disabled><span>02</span> Compare quotes</button></li>
+          <li><button type="button" data-stage="2" disabled><span>03</span> SQLite gate</button></li>
+          <li><button type="button" data-stage="3" disabled><span>04</span> Waiting handoff</button></li>
+        </ol>
+        <div class="trace-output" id="trace-output" aria-live="polite">
+          <h3>Ready for a command</h3>
+          <p>Run a trace, then advance one stage at a time.</p>
         </div>
-        <label class="toggle"><input id="peak" type="checkbox"> Peak hours</label>
-      </div>
-      <div class="basket-grid">
-        <article class="panel catalog">
-          <h3>Sample catalog</h3>
-          <p class="note">Fictional Indian quick-commerce stores · prices per pack</p>
-          <div id="catalog"></div>
-        </article>
-        <article class="panel basket-result">
-          <h3>What you would pay</h3>
-          <div id="comparison" aria-live="polite"></div>
-        </article>
-      </div>
-      <details>
-        <summary>How the comparison works</summary>
-        <p>Each unit can go to any of the three stores. The engine prices every allocation, adds fees once per used store, and waives delivery only when that store’s subtotal reaches its own threshold. Ties favour fewer checkouts.</p>
-      </details>
-    </section>
-
-    <section id="mandate" class="demo-section" role="tabpanel" aria-labelledby="select-mandate" hidden>
-      <div class="section-head">
-        <div>
-          <h2 id="mandate-title">Spend &amp; mandate approval gate</h2>
-          <p>Set the agent’s limits, then run a sample request to see which rules decide its outcome.</p>
-        </div>
-      </div>
-      <div class="two-col">
-        <article class="panel">
-          <h3>Mandate rules</h3>
-          <form id="rules">
-            <div class="rule-numbers">
-              <label>Per-order cap (₹)<input name="cap" type="number" min="0" max="5000" step="1" value="500" required></label>
-              <label>Price-spike limit (%)<input name="spike" type="number" min="0" max="100" step="1" value="15" required></label>
-              <label>Duplicate window (min)<input name="duplicateWindow" type="number" min="0" max="1440" step="1" value="20" required></label>
-            </div>
-            <fieldset>
-              <legend>Category rules</legend>
-              <div id="categories" class="category-rules"></div>
-            </fieldset>
-          </form>
-        </article>
-        <article class="panel">
-          <h3>Test a request</h3>
-          <label class="scenario-label" for="scenario">Scenario</label>
-          <div class="scenario-controls">
-            <select id="scenario"></select>
-            <button type="submit" form="rules" class="primary">Run gate</button>
-          </div>
-          <div id="decision" aria-live="polite"></div>
-        </article>
-      </div>
-      <details>
-        <summary>How the gate decides</summary>
-        <p>A block overrides a flag. Flags require approval before execution. The spend cap includes all fees. Price increases are measured from the reference quote. A repeat at or inside the configured window is blocked. Set the window to zero to disable the repeat rule.</p>
-      </details>
-    </section>
-
-    <section id="booking" class="demo-section" role="tabpanel" aria-labelledby="select-booking" hidden>
-      <div class="section-head">
-        <div>
-          <h2 id="booking-title">Resumable booking state machine</h2>
-          <p>Hold a sample dinner slot. Pause midway or drop the confirmation reply, then resume from the saved checkpoint.</p>
-        </div>
-      </div>
-      <div class="two-col">
-        <article class="panel">
-          <h3>Reservation workflow</h3>
-          <label class="scenario-label" for="slot">Sample slot</label>
-          <select id="slot"></select>
-          <ol id="steps" class="workflow"></ol>
-          <label class="toggle confirm-toggle"><input id="lose-reply" type="checkbox"> Interrupt confirmation reply</label>
-          <div class="booking-controls">
-            <button id="advance" class="primary" type="button">Find slot</button>
-            <button id="pause" type="button">Pause</button>
-            <button id="reset" type="button">New booking</button>
-          </div>
-          <p class="note" id="storage-note"></p>
-        </article>
-        <article class="panel">
-          <h3>Saved checkpoint</h3>
-          <div id="checkpoint" aria-live="polite"></div>
-          <h4>Activity</h4>
-          <ol id="booking-log" class="activity"></ol>
-        </article>
-      </div>
-      <details>
-        <summary>Why a retry does not double-book</summary>
-        <p>The simulation records the reservation under one stable booking key. If the reply is lost, Resume looks up that key and reads the existing receipt. The checkpoint and simulated provider receipt are saved together in this browser.</p>
-      </details>
-    </section>
+        <div class="trace-actions">
+          <button id="trace-resume" type="button" hidden>Read saved itinerary</button>
+          <button id="trace-next" class="primary" type="button" disabled>Next stage</button>
         </div>
       </div>
     </section>
@@ -240,6 +158,6 @@
 </div>
 </section>
   </main>
-  <noscript><p class="noscript">Turn on JavaScript to run the prototype.</p></noscript>
+  <noscript><p class="noscript">Turn on JavaScript to run the backend trace.</p></noscript>
 </body>
 </html>
