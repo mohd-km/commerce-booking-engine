@@ -50,34 +50,85 @@
     <section id="prototype" data-mkm-section aria-labelledby="prototype-title" class="showcase-section">
       <div class="showcase-heading">
         <h2 id="prototype-title">Agent command → backend engine trace</h2>
-        <p>Follow one command through four backend stages. This browser simulation uses sample data. It makes no provider calls and takes no payments.</p>
+        <p>Run a sample command through routing, quotes, policy and recovery. Uses fixture quotes, simulated SQLite decisions and browser checkpoints. No live calls or payments.</p>
       </div>
       <div class="engine-trace">
         <form class="trace-input" id="trace-form">
-          <div>
-            <label for="trace-command">Agent command</label>
-            <select id="trace-command">
-              <option value="basket">Prepare groceries under ₹600</option>
-              <option value="duplicate">Repeat a grocery cart request</option>
-              <option value="cap">Commit over-cap groceries</option>
-              <option value="flight">Resume an interrupted flight</option>
-            </select>
+          <div class="trace-parameters">
+            <label>Agent intent
+              <select id="trace-intent">
+                <option value="groceries">Groceries</option>
+                <option value="flight">Flight</option>
+                <option value="dining">Dining</option>
+                <option value="service">Local Service</option>
+              </select>
+            </label>
+            <label>Fees
+              <select id="trace-fees">
+                <option value="standard">Standard Fees</option>
+                <option value="peak">Peak Surge</option>
+              </select>
+            </label>
+            <div class="trace-cap">
+              <label for="trace-cap">Spend Cap <output id="trace-cap-value" for="trace-cap">₹6,000</output></label>
+              <input id="trace-cap" type="range" min="200" max="10000" step="1" value="6000">
+              <div aria-hidden="true"><span>₹200</span><span>₹10,000</span></div>
+            </div>
           </div>
-          <button type="submit" class="trace-run">Run trace</button>
+          <p id="trace-command" class="trace-command"></p>
+          <fieldset id="trace-basket" class="trace-basket">
+            <legend>Basket payload</legend>
+            <div id="trace-items"></div>
+          </fieldset>
         </form>
-        <ol class="trace-stages" aria-label="Backend stages">
-          <li><button type="button" data-stage="0" disabled><span>01</span> MCP routing</button></li>
-          <li><button type="button" data-stage="1" disabled><span>02</span> Compare quotes</button></li>
-          <li><button type="button" data-stage="2" disabled><span>03</span> SQLite gate</button></li>
-          <li><button type="button" data-stage="3" disabled><span>04</span> Waiting handoff</button></li>
-        </ol>
-        <div class="trace-output" id="trace-output" aria-live="polite">
-          <h3>Ready for a command</h3>
-          <p>Run a trace, then advance one stage at a time.</p>
+
+        <div class="trace-controls">
+          <button type="submit" form="trace-form" id="trace-run" class="primary">Run</button>
+          <button type="button" id="trace-step">Step</button>
+          <button type="button" id="trace-reset">Reset</button>
+          <p id="trace-progress" role="status">Ready · 0 of 4 stages</p>
         </div>
-        <div class="trace-actions">
-          <button id="trace-resume" type="button" hidden>Read saved itinerary</button>
-          <button id="trace-next" class="primary" type="button" disabled>Next stage</button>
+
+        <div id="trace-quotes" class="trace-quotes" aria-label="Live quote comparison"></div>
+
+        <fieldset class="trace-policy">
+          <legend>Policy stress test</legend>
+          <div class="trace-policy-inputs">
+            <label>Max Price-Spike %
+              <input type="number" id="trace-spike" min="0" max="100" step="1" value="3">
+            </label>
+            <label>Duplicate-Order Window (min)
+              <input type="number" id="trace-window" min="0" max="120" step="1" value="15">
+            </label>
+          </div>
+          <div class="trace-buttons" id="trace-faults" aria-label="Fault injection">
+            <button type="button" data-fault="duplicate" aria-pressed="false">Replay duplicate request</button>
+            <button type="button" data-fault="surge" aria-pressed="false">Inject Rs 180 surge</button>
+            <button type="button" data-fault="pay" aria-pressed="false">Attempt auto-pay</button>
+          </div>
+          <p id="trace-verdict" class="trace-verdict" role="status"><span class="trace-status"></span> <span></span></p>
+        </fieldset>
+
+        <ol class="trace-stages" aria-label="Backend stages">
+          <li><details id="trace-routing-stage"><summary>MCP routing <span></span></summary><p></p><pre aria-label="MCP routing JSON"></pre></details></li>
+          <li><details id="trace-quotes-stage"><summary>Parallel provider calls <span></span></summary><p></p><pre aria-label="Provider calls JSON"></pre></details></li>
+          <li><details id="trace-gate-stage"><summary>SQLite mandate &amp; idempotency <span></span></summary><p></p><pre aria-label="SQLite gate JSON"></pre></details></li>
+          <li><details id="trace-handoff-stage"><summary>Checkpointed handoff <span></span></summary><p></p><pre aria-label="Checkpoint JSON"></pre></details></li>
+        </ol>
+
+        <div id="trace-recovery" class="trace-recovery" hidden>
+          <h3>Crash &amp; resume</h3>
+          <p id="trace-recovery-status" role="status"></p>
+          <dl class="trace-counters">
+            <div><dt>Retry clicks</dt><dd id="trace-retry-count">0</dd></div>
+            <div><dt>confirmation_attempts</dt><dd id="trace-attempt-count">1</dd></div>
+          </dl>
+          <div class="trace-buttons">
+            <button type="button" id="trace-crash">Simulate Crash / Reload</button>
+            <button type="button" id="trace-retry">Hammer Retry</button>
+            <button type="button" id="trace-resume">Resume from SQLite Checkpoint</button>
+            <button type="button" id="trace-paid">Mark Paid</button>
+          </div>
         </div>
       </div>
     </section>
