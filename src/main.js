@@ -262,24 +262,15 @@ function syncDemoHash() {
 window.addEventListener('hashchange', syncDemoHash);
 syncDemoHash();
 
-const copy = byId('copy-quickstart');
-if (navigator.clipboard) {
-  copy.hidden = false;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(byId('quickstart').textContent);
-      byId('copy-status').textContent = 'Commands copied.';
-    } catch {
-      byId('copy-status').textContent = 'Select the commands to copy them.';
-    }
-  });
-}
-
 const header = document.querySelector('.mkm-topbar');
 const track = document.querySelector('.mkm-secnav-track');
 const slider = track.querySelector('.mkm-secnav-slider');
 const links = [...track.querySelectorAll('a')];
 const sections = links.map(link => byId(link.hash.slice(1)));
+if (location.hash === '#personal-stack') {
+  history.replaceState(null, '', '#connected-tools');
+  requestAnimationFrame(() => byId('connected-tools').scrollIntoView());
+}
 let active = -1;
 let requested = links.findIndex(link => link.hash === location.hash);
 let scheduled = false;

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare full basket prices, test purchase rules, and recover an interrupted booking in a browser sandbox.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
   <header class="mkm-topbar">
     <div class="mkm-topbar-inner">
       <div class="mkm-brand">
-        <span class="mkm-brand-mark"><img src="/favicon.png" alt="" width="24" height="24"></span>
+        <span class="mkm-brand-mark"><img src="/favicon.png?v=4" alt="" width="24" height="24"></span>
         <span class="mkm-brand-name">Agentic Commerce &amp; Booking Engine</span>
       </div>
       <a class="mkm-topbar-projects" href="https://www.mohammed-km.in/projects">
@@ -30,8 +30,8 @@
           <span class="mkm-secnav-slider" aria-hidden="true"></span>
           <a class="mkm-secnav-link is-active" href="#prototype" aria-current="location">Interactive Prototype</a>
           <a class="mkm-secnav-link" href="#how-it-works">How It Works</a>
-          <a class="mkm-secnav-link" href="#open-source">Open-Source Repository</a>
-          <a class="mkm-secnav-link" href="#personal-stack">Personal Stack</a>
+          <a class="mkm-secnav-link" href="#connected-tools">Connected Tools</a>
+          <a class="mkm-secnav-link" href="#open-source">Open-Source Repo</a>
         </div>
       </div>
     </nav>
@@ -188,49 +188,57 @@
       </ol>
     </section>
 
-    <section id="open-source" data-mkm-section aria-labelledby="source-title" class="showcase-section">
-      <div class="showcase-heading">
-        <div><div class="section-kicker">OPEN-SOURCE REPOSITORY</div><h2 id="source-title">Run it yourself</h2></div>
-        <p>The standalone MIT edition includes the SQLite gate, the catalog interfaces and a command-line demo. It runs locally on Node.js 22.13 or newer.</p>
-      </div>
-      <div class="source-grid">
-        <div class="terminal">
-          <div class="terminal-heading"><span>Run locally</span><button type="button" id="copy-quickstart" hidden>Copy commands</button></div>
-          <pre><code id="quickstart">git clone https://github.com/mohd-km/commerce-booking-engine.git
-cd commerce-booking-engine
-npm ci
-npm test
-npm run demo</code></pre>
-          <p id="copy-status" class="note" role="status"></p>
-        </div>
-        <div class="source-notes">
-          <h3>What ships</h3>
-          <dl>
-            <div><dt>SQLite gate</dt><dd>Runs, scoped mandates, action reservations and reconciliation.</dd></div>
-            <div><dt>Catalog adapters</dt><dd>Fixture stores and a caller-supplied MCP search adapter.</dd></div>
-            <div><dt>CLI</dt><dd>Compare catalogs, audit local state and replay a sample interruption.</dd></div>
-          </dl>
-        </div>
-      </div>
-      <a class="showcase-button" href="https://github.com/mohd-km/commerce-booking-engine">View open-source code on GitHub <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section id="personal-stack" data-mkm-section aria-labelledby="stack-title" class="showcase-section">
-      <div class="showcase-heading">
-        <div><div class="section-kicker">PERSONAL STACK</div><h2 id="stack-title">Connected tools</h2></div>
-        <p>I use the same pattern across my tools. Keep the request, the permission and the outcome together so I can see what happened.</p>
-      </div>
-      <div class="stack-grid">
-        <a class="stack-card" href="https://brain.mohammed-km.in/">
-          <h3>Digital Brain Architecture <span aria-hidden="true">↗</span></h3>
-          <p>Follow how a request reaches the right tool with the context it needs.</p>
-        </a>
-        <a class="stack-card" href="https://hub.mohammed-km.in/">
-          <h3>Memory Hub <span aria-hidden="true">↗</span></h3>
-          <p>See how requests, approvals and in-progress work stay visible.</p>
-        </a>
-      </div>
-    </section>
+    <section id="connected-tools" class="voice-bottom-ecosystem" aria-label="Connected tools and open-source code" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid rgb(226, 232, 240);">
+<div style="margin-bottom: 28px;">
+<h2 style="font-family: Caudex, Georgia, serif; font-size: 24px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 8px;">Connected Digital Brain Tools</h2>
+<p style="font-size: 15px; line-height: 1.6; color: rgb(71, 85, 105); margin: 0px 0px 18px; max-width: 680px;">The Commerce Engine connects catalog search, purchase approvals, and booking recovery to the same tools I use to route requests and track outcomes.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+<div style="padding: 16px; border-width: 3px 1px 1px; border-style: solid; border-color: rgb(29, 78, 216) rgb(226, 232, 240) rgb(226, 232, 240); border-image: none; border-radius: 12px; background: rgb(255, 255, 255); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+<div>
+<h3 style="font-family: Caudex, Georgia, serif; font-size: 17px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 6px;">Digital Brain Architecture</h3>
+<p style="font-size: 13.5px; line-height: 1.55; color: rgb(71, 85, 105); margin: 0px;">Portable Markdown memory and multi-surface routing.</p>
+</div>
+<div>
+<a href="https://brain.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: rgb(29, 78, 216); color: rgb(255, 255, 255); font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a>
+</div>
+</div>
+<div style="padding: 16px; border-width: 3px 1px 1px; border-style: solid; border-color: rgb(217, 119, 6) rgb(226, 232, 240) rgb(226, 232, 240); border-image: none; border-radius: 12px; background: rgb(255, 255, 255); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+<div>
+<h3 style="font-family: Caudex, Georgia, serif; font-size: 17px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 6px;">Personal Agent Memory Hub</h3>
+<p style="font-size: 13.5px; line-height: 1.55; color: rgb(71, 85, 105); margin: 0px;">Daily tasks, five inline approvals, and background runs.</p>
+</div>
+<div>
+<a href="https://hub.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: rgb(217, 119, 6); color: rgb(255, 255, 255); font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a>
+</div>
+</div>
+<div style="padding: 16px; border-width: 3px 1px 1px; border-style: solid; border-color: rgb(2, 132, 199) rgb(226, 232, 240) rgb(226, 232, 240); border-image: none; border-radius: 12px; background: rgb(255, 255, 255); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+<div>
+<h3 style="font-family: Caudex, Georgia, serif; font-size: 17px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 6px;">Telegram Agent Control Desk</h3>
+<p style="font-size: 13.5px; line-height: 1.55; color: rgb(71, 85, 105); margin: 0px;">Mobile chat front door with inline Approve and Decline.</p>
+</div>
+<div>
+<a href="https://telegram.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: rgb(2, 132, 199); color: rgb(255, 255, 255); font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a>
+</div>
+</div>
+<div style="padding: 16px; border-width: 3px 1px 1px; border-style: solid; border-color: rgb(79, 70, 229) rgb(226, 232, 240) rgb(226, 232, 240); border-image: none; border-radius: 12px; background: rgb(255, 255, 255); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+<div>
+<h3 style="font-family: Caudex, Georgia, serif; font-size: 17px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 6px;">Multi-Node Agent Engine</h3>
+<p style="font-size: 13.5px; line-height: 1.55; color: rgb(71, 85, 105); margin: 0px;">Complexity routing, failover, and PC + cloud workers.</p>
+</div>
+<div>
+<a href="https://engine.mohammed-km.in" style="display: inline-flex; align-items: center; justify-content: center; padding: 7px 16px; border-radius: 8px; background: rgb(79, 70, 229); color: rgb(255, 255, 255); font-size: 13.5px; font-weight: 600; text-decoration: none;">View</a>
+</div>
+</div>
+</div>
+</div>
+<div id="open-source" data-mkm-section="true" style="padding: 24px; border-radius: 14px; background: rgb(240, 253, 250); border: 1px solid rgb(153, 246, 228); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<div style="max-width: 620px;">
+<h2 style="font-family: Caudex, Georgia, serif; font-size: 21px; font-weight: 700; color: rgb(15, 23, 42); margin: 0px 0px 6px;">Run the Commerce Engine Yourself</h2>
+<p style="font-size: 14.5px; line-height: 1.6; color: rgb(51, 65, 85); margin: 0px;">The standalone engine runs locally with SQLite. Compare sample catalogs, check purchase mandates, and recover interrupted bookings from their saved state.</p>
+</div>
+<a href="https://github.com/mohd-km/commerce-booking-engine" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 9px; background: rgb(15, 118, 110); color: rgb(255, 255, 255); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;">View Open-Source Code on GitHub</a>
+</div>
+</section>
   </main>
   <noscript><p class="noscript">Turn on JavaScript to run the prototype.</p></noscript>
 </body>
