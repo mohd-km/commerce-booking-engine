@@ -15,4 +15,10 @@ test('the CLI opens an isolated SQLite file, resumes a sample attempt, and repor
   assert.deepEqual(run('status'),{database:env.COMMERCE_DB,runs:1,mandates:1,actions:1,unresolved:0});
   assert.equal(run('compare','milk').bestByUnit.L.catalog, 'Local Basket');
   assert.equal(run('basket','1,1,1,1').best.total,284);
+  const orch = run('orchestrate', '--mode', 'quick', '--items', 'milk, rice', '--country', 'US', '--dry-run');
+  assert.equal(orch.location.country, 'US');
+  assert.equal(orch.location.currency, 'USD');
+  assert.equal(orch.legs.milk.length, 2);
+  const op = run('op-key', 'example.com', 'milk basket', '284', '2026-12-21');
+  assert.match(op.operation_key, /^op_[a-f0-9]{24}$/);
 });

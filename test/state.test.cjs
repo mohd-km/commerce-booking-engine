@@ -89,3 +89,12 @@ test('the gate persists only its known request fields', t => {
   assert.equal(Object.hasOwn(a,'extra'),false);
   assert.equal(JSON.parse(s.db.prepare('SELECT data FROM actions').get().data).extra,undefined);
 });
+test('stage_checkout requires https checkout_url and forbids auto_submit', t => {
+  const {s,mandate,action} = fixture(t);
+  s.grant({...mandate, id:'m2', actions:['stage_checkout']});
+  assert.throws(()=>s.reserve({...action, mandate_id:'m2', kind:'stage_checkout', checkout_url:'http://insecure.example/pay', auto_submit:false}),/checkout_url/);
+  assert.throws(()=>s.reserve({...action, mandate_id:'m2', kind:'stage_checkout', checkout_url:'https://store.example/checkout', auto_submit:true}),/auto-submit/);
+  const staged = s.reserve({...action, mandate_id:'m2', kind:'stage_checkout', checkout_url:'https://store.example/checkout', auto_submit:false});
+  assert.equal(staged.state, 'attempted');
+  assert.equal(staged.checkout_url, 'https://store.example/checkout');
+});

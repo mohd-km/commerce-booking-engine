@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stores, compareBasket, evaluateMandate, scenarios, newBooking, bookingTransition } from './engine.js';
+import { stores, compareBasket, evaluateMandate, scenarios, newBooking, bookingTransition, simulateParallelTrace } from './engine.js';
 
 test('quotes include every fee and peak hours reverse the opening recommendation', () => {
   const ordinary = compareBasket([1, 1, 1, 1], false);
@@ -54,4 +54,20 @@ test('a saved hold resumes and a lost reply recovers the original receipt', () =
   assert.equal(state.step, 4);
   assert.equal(state.attempts, 1);
   assert.equal(bookingTransition(state, 'advance'), state);
+});
+
+test('parallel trace enforces neverLoadBrowser, zero-image fallback, and isolates faults', () => {
+  const normal = simulateParallelTrace({ regionCode: 'IN', mode: 'quick' });
+  assert.equal(normal.legs.length, 3);
+  assert.equal(normal.legs[0].route, 'MCP (on-demand)');
+  assert.equal(normal.legs[1].route, 'Fallback → Zero-image browser');
+  assert.equal(normal.winner.id, 'local-basket');
+
+  const faulted = simulateParallelTrace({
+    regionCode: 'IN', mode: 'quick', parkPrimaryMcp: true, simulateLoginWall: true, simulateTimeout: true,
+  });
+  assert.equal(faulted.legs[0].status, 'blocked');
+  assert.equal(faulted.legs[1].status, 'login_wall');
+  assert.equal(faulted.legs[2].status, 'timeout');
+  assert.equal(faulted.winner, null);
 });

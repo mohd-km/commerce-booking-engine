@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
 import state from '../lib/state.cjs';
 import { compareCatalogs } from '../lib/catalog.js';
+import { buildOperationKey, orchestrateCommerce } from '../lib/orchestrator.js';
 import { compareBasket } from '../src/engine.js';
 
 const { CommerceState } = state;
@@ -18,7 +19,7 @@ function demo(store) {
   const mandate = store.grant({
     ...identity, id: randomUUID(), run_id: run.id, cap_minor: 50000, message_cost_cap_minor: 0,
     owner_evidence_ref: 'demo-owner-approval', expires_at: new Date(time + 600000).toISOString(),
-    actions: ['commit_without_payment'], audiences: ['demo-venue'], terms_hashes: ['demo-terms'],
+    actions: ['stage_checkout', 'commit_without_payment'], audiences: ['demo-venue'], terms_hashes: ['demo-terms'],
   });
   const attempt = store.reserve({
     ...identity, run_id: run.id, mandate_id: mandate.id, audience: 'demo-venue', kind: 'commit_without_payment',
@@ -29,6 +30,26 @@ function demo(store) {
   store.reconcile(attempt.id, 'unknown_effect', 'demo-interrupted-response');
   const resolved = store.reconcile(attempt.id, 'verified', 'demo-existing-receipt');
   return { simulated: true, run: run.id, action: attempt.id, transitions: ['attempted', 'unknown_effect', resolved.state] };
+}
+
+function parseOrchestrateFlags(argv) {
+  const opts = { mode: 'quick', dryRun: true };
+  for (let i = 0; i < argv.length; i += 1) {
+    const flag = argv[i];
+    if (flag === '--mode') opts.mode = argv[++i];
+    else if (flag === '--items') opts.items = argv[++i];
+    else if (flag === '--query') opts.query = argv[++i];
+    else if (flag === '--country') opts.country = argv[++i];
+    else if (flag === '--city') opts.city = argv[++i];
+    else if (flag === '--postal' || flag === '--pin') opts.postalCode = argv[++i];
+    else if (flag === '--address') opts.address = argv[++i];
+    else if (flag === '--stores') opts.stores = argv[++i];
+    else if (flag === '--config') opts.configPath = argv[++i];
+    else if (flag === '--parallel') opts.parallel = Number(argv[++i]);
+    else if (flag === '--split-threshold') opts.splitTapThreshold = Number(argv[++i]);
+    else if (flag === '--dry-run') opts.dryRun = true;
+  }
+  return opts;
 }
 
 function withStore() {
@@ -52,12 +73,19 @@ function withStore() {
 try {
   if (command === 'help') {
     console.log('commerce setup | status | demo | compare <query> | basket [qty,qty,qty,qty] [--peak]\n'
+      + 'commerce orchestrate --mode <quick|shop|book|food> --items "milk, rice" [--country IN|US|UK|AE|EU] [--city ...] [--postal ...] [--config regions.json] [--dry-run]\n'
+      + 'commerce op-key <site> <summary> [amount] [date]\n'
       + 'commerce create-run | record-mandate | revoke | reserve | reconcile <request.json>\n'
-      + 'Set COMMERCE_DB to choose the SQLite file. The default is ./data/commerce.sqlite.');
+      + 'Env: COMMERCE_DB (SQLite path), COMMERCE_CONFIG (regions JSON), COMMERCE_APPROVAL_WEBHOOK (https:// endpoint).');
   } else {
     let result;
     if (command === 'compare') result = await compareCatalogs(args.join(' '));
-    else if (command === 'basket') {
+    else if (command === 'orchestrate') result = await orchestrateCommerce(parseOrchestrateFlags(args));
+    else if (command === 'op-key') {
+      const [site, summary, amount = '', date = ''] = args;
+      if (!site || !summary) throw Error('Usage: commerce op-key <site> <summary> [amount] [date]');
+      result = { operation_key: buildOperationKey({ site, summary, amount, date }) };
+    } else if (command === 'basket') {
       const peak = args.includes('--peak');
       const basket = args.find(arg => arg !== '--peak') ?? '1,1,1,1';
       if (!/^[0-4](,[0-4]){3}$/.test(basket)) throw Error('Use four comma-separated quantities from 0 to 4');

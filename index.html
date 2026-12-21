@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare full basket prices, test purchase rules, and recover an interrupted booking in a browser sandbox.">
+  <meta name="description" content="Geography-adaptive parallel commerce & booking engine with zero-image search, local SQLite mandate gate, checkout link handoff, and crash-safe recovery.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
           <a class="mkm-secnav-link is-active" href="#prototype" aria-current="location">Interactive Prototype</a>
           <a class="mkm-secnav-link" href="#how-it-works">How It Works</a>
           <a class="mkm-secnav-link" href="#open-source">Open-Source Repository</a>
-          <a class="mkm-secnav-link" href="#personal-stack">Personal Stack</a>
+          <a class="mkm-secnav-link" href="#personal-stack">Connected Stack</a>
         </div>
       </div>
     </nav>
@@ -40,16 +40,16 @@
     <div class="showcase-hero">
       <div>
         <h1>Agentic Commerce &amp; Booking Engine</h1>
-        <p>I wanted a commerce agent that could compare the full cost, check what it was allowed to do, and pick up a booking after a dropped reply. This tool brings those three steps together.</p>
-        <p class="hero-note">The prototype uses sample catalogs and bookings. The open-source edition runs on your computer with SQLite.</p>
+        <p>Resolve the destination first, fan out MCP and zero-image browser legs in parallel, enforce spend caps in SQLite, stage checkout links for owner confirmation, and recover interrupted bookings without duplicates.</p>
+        <p class="hero-note">The prototype runs on fictional sample catalogs. Download the MIT open-source edition and plug in your own providers, caps, approval webhook, and local SQLite ledger.</p>
         <a class="showcase-button" href="#prototype">Try the prototype</a>
       </div>
       <aside class="hero-ledger" aria-label="Sample booking decision">
-        <p class="ledger-label">Sample booking decision</p>
+        <p class="ledger-label">Sample commerce run</p>
         <dl>
-          <div><dt>Quoted total</dt><dd>₹380 <span>of ₹500 allowed</span></dd></div>
-          <div><dt>Confirmation reply</dt><dd>Interrupted</dd></div>
-          <div><dt>Recovery</dt><dd><strong>Existing receipt found</strong></dd></div>
+          <div><dt>Destination gate</dt><dd>Verified <span>before search</span></dd></div>
+          <div><dt>Quoted total</dt><dd>₹380 <span>of ₹500 cap</span></dd></div>
+          <div><dt>Checkout &amp; recovery</dt><dd><strong>Staged link · receipt verified</strong></dd></div>
         </dl>
       </aside>
     </div>
@@ -57,7 +57,7 @@
     <section id="prototype" data-mkm-section aria-labelledby="prototype-title" class="showcase-section">
       <div class="showcase-heading">
         <h2 id="prototype-title">Interactive Prototype</h2>
-        <p>Compare a basket, change a mandate, or interrupt a booking and recover its original receipt.</p>
+        <p>Compare full landed baskets, test spend mandates, recover a dropped booking, or trace geography-adaptive parallel routing.</p>
       </div>
       <div class="device-frame">
         <div class="device-chrome" aria-hidden="true">
@@ -70,6 +70,7 @@
             <button type="button" role="tab" id="select-basket" aria-controls="basket" aria-selected="true">Basket</button>
             <button type="button" role="tab" id="select-mandate" aria-controls="mandate" aria-selected="false" tabindex="-1">Mandate</button>
             <button type="button" role="tab" id="select-booking" aria-controls="booking" aria-selected="false" tabindex="-1">Booking</button>
+            <button type="button" role="tab" id="select-trace" aria-controls="trace" aria-selected="false" tabindex="-1">Parallel Trace</button>
           </div>
           <section id="basket" class="demo-section" role="tabpanel" aria-labelledby="select-basket">
       <div class="section-head">
@@ -82,7 +83,7 @@
       <div class="basket-grid">
         <article class="panel catalog">
           <h3>Sample catalog</h3>
-          <p class="note">Fictional Indian quick-commerce stores · prices per pack</p>
+          <p class="note">Fictional quick-commerce stores · prices per pack</p>
           <div id="catalog"></div>
         </article>
         <article class="panel basket-result">
@@ -167,6 +168,40 @@
         <p>The simulation records the reservation under one stable booking key. If the reply is lost, Resume looks up that key and reads the existing receipt. The checkpoint and simulated provider receipt are saved together in this browser.</p>
       </details>
     </section>
+
+    <section id="trace" class="demo-section" role="tabpanel" aria-labelledby="select-trace" hidden>
+      <div class="section-head">
+        <div>
+          <h2 id="trace-title">Geography-adaptive parallel trace</h2>
+          <p>Switch destination market or inject faults to inspect MCP-first routing, zero-image browser fallback, and checkout handoff.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="panel">
+          <h3>Destination &amp; fault controls</h3>
+          <div class="trace-controls">
+            <label class="scenario-label">Region &amp; currency<select id="trace-region"></select></label>
+            <label class="scenario-label">Commerce mode<select id="trace-mode"></select></label>
+          </div>
+          <fieldset>
+            <legend>Inject live faults</legend>
+            <div class="trace-toggles">
+              <label class="toggle"><input id="fault-park-mcp" type="checkbox"> Park primary MCP</label>
+              <label class="toggle"><input id="fault-login" type="checkbox"> Simulate login wall</label>
+              <label class="toggle"><input id="fault-timeout" type="checkbox"> Simulate 60s timeout</label>
+            </div>
+          </fieldset>
+        </article>
+        <article class="panel">
+          <h3>Parallel leg trace</h3>
+          <div id="trace-output" aria-live="polite"></div>
+        </article>
+      </div>
+      <details>
+        <summary>How parallel search stays fast and safe</summary>
+        <p>Destination city and postal code are verified before any store search runs. Browser fallback legs block images, fonts, and media at the network layer and extract only structured text fields and exact checkout URLs. Blank, timed-out, or login-walled tabs are reported separately from verified out-of-stock items.</p>
+      </details>
+    </section>
         </div>
       </div>
     </section>
@@ -174,23 +209,23 @@
     <section id="how-it-works" data-mkm-section aria-labelledby="architecture-title" class="showcase-section">
       <div class="showcase-heading">
         <h2 id="architecture-title">How It Works</h2>
-        <p>Search providers when a request needs them. Save a decision before an action and verify the outcome before retrying.</p>
+        <p>Verify destination first, query local stores in parallel without heavy media, check permission in SQLite, and reconcile before retrying.</p>
       </div>
       <ol class="architecture-flow">
         <li>
-          <span class="flow-label">Catalogs</span>
-          <h3>Find the full price</h3>
-          <p>Query selected stores in parallel. Compare pack sizes in the same units and include delivery, handling and peak fees in basket totals.</p>
+          <span class="flow-label">Geography &amp; Search</span>
+          <h3>Parallel zero-image fan-out</h3>
+          <p>Resolve country, postal code, and currency from your region config. Run MCP-first with zero-image browser fallback, bounded 60s timeouts, and landed total comparison.</p>
         </li>
         <li>
-          <span class="flow-label">Mandate</span>
-          <h3>Check permission</h3>
-          <p>Match the account, scope, current terms and spending cap. SQLite reserves the operation and gives it a unique key for that account.</p>
+          <span class="flow-label">Mandate &amp; Handoff</span>
+          <h3>Check permission &amp; stage links</h3>
+          <p>Verify account, scope, fresh quote, and cumulative spend cap in one SQLite transaction. Stage COD or pay-on-delivery links for owner confirmation instead of auto-submitting.</p>
         </li>
         <li>
           <span class="flow-label">Reconciliation</span>
-          <h3>Verify the result</h3>
-          <p>If a reply goes missing, keep the account on hold until there is destination evidence. Recover the existing receipt or confirm there was no effect.</p>
+          <h3>Recover without duplicates</h3>
+          <p>Every attempt gets a deterministic operation key. If a reply drops, the account stays locked until destination readback proves an existing receipt or confirms no effect.</p>
         </li>
       </ol>
     </section>
@@ -198,7 +233,7 @@
     <section id="open-source" data-mkm-section aria-labelledby="source-title" class="showcase-section">
       <div class="showcase-heading">
         <h2 id="source-title">Open-Source Repository</h2>
-        <p>The standalone MIT edition includes the SQLite gate, the catalog interfaces and a command-line demo. It runs locally on Node.js 22.13 or newer.</p>
+        <p>Downloadable, zero-dependency MIT engine for Node.js 22.13+. Runs offline with sample fixtures and wires directly into your own providers and approval channel.</p>
       </div>
       <div class="source-grid">
         <div class="terminal">
@@ -207,15 +242,17 @@
 cd commerce-booking-engine
 npm ci
 npm test
-npm run demo</code></pre>
+npm run demo
+node bin/commerce.js orchestrate --mode quick --items "milk, rice" --country IN --dry-run</code></pre>
           <p id="copy-status" class="note" role="status"></p>
         </div>
         <div class="source-notes">
-          <h3>What ships</h3>
+          <h3>What you configure yourself</h3>
           <dl>
-            <div><dt>SQLite gate</dt><dd>Runs, scoped mandates, action reservations and reconciliation.</dd></div>
-            <div><dt>Catalog adapters</dt><dd>Fixture stores and a caller-supplied MCP search adapter.</dd></div>
-            <div><dt>CLI</dt><dd>Compare catalogs, audit local state and replay a sample interruption.</dd></div>
+            <div><dt>Provider registry &amp; adapters</dt><dd>Copy <code>config/regions.sample.json</code> (set <code>COMMERCE_CONFIG</code>) and supply your own <code>mcpCatalog</code> client factory or zero-image <code>browserCatalog</code> runner.</dd></div>
+            <div><dt>Spend caps &amp; policy rules</dt><dd>Set per-run caps, allowed actions, price-spike limits, duplicate windows, and split-basket inconvenience thresholds.</dd></div>
+            <div><dt>Approval webhook or channel</dt><dd>Set <code>COMMERCE_APPROVAL_WEBHOOK</code> (or pass a callback) to send flagged actions and staged checkout links to your own hub or chat.</dd></div>
+            <div><dt>Local SQLite ledger</dt><dd>Set <code>COMMERCE_DB</code> (default <code>./data/commerce.sqlite</code>) for single-writer locks, operation keys, and reconciliation history.</dd></div>
           </dl>
         </div>
       </div>
@@ -224,17 +261,33 @@ npm run demo</code></pre>
 
     <section id="personal-stack" data-mkm-section aria-labelledby="stack-title" class="showcase-section">
       <div class="showcase-heading">
-        <h2 id="stack-title">Personal Stack</h2>
-        <p>I use the same pattern across my tools. Keep the request, the permission and the outcome together so I can see what happened.</p>
+        <h2 id="stack-title">Connected Stack</h2>
+        <p>Runs standalone on one machine, and connects cleanly with these sibling open-source tools when you want end-to-end agent commerce.</p>
       </div>
       <div class="stack-grid">
-        <a class="stack-card" href="https://brain.mohammed-km.in/">
-          <h3>Digital Brain Architecture <span aria-hidden="true">↗</span></h3>
-          <p>Follow how a request reaches the right tool with the context it needs.</p>
+        <a class="stack-card" href="https://browser.mohammed-km.in/">
+          <h3>Agent Browser Bridge <span aria-hidden="true">↗</span></h3>
+          <p>Runs zero-image browser legs across PC and cloud hosts and hands off login walls or CAPTCHAs cleanly.</p>
+        </a>
+        <a class="stack-card" href="https://mcp.mohammed-km.in/">
+          <h3>MCP Connector Hub <span aria-hidden="true">↗</span></h3>
+          <p>Discovers store and travel MCP connectors on demand, calls only the search tool, and unloads idle sessions.</p>
         </a>
         <a class="stack-card" href="https://hub.mohammed-km.in/">
           <h3>Memory Hub <span aria-hidden="true">↗</span></h3>
-          <p>See how requests, approvals and in-progress work stay visible.</p>
+          <p>Surfaces flagged spend approvals, staged checkout links, and unresolved booking holds in one queue.</p>
+        </a>
+        <a class="stack-card" href="https://engine.mohammed-km.in/">
+          <h3>Multi-Node Agent Engine <span aria-hidden="true">↗</span></h3>
+          <p>Dispatches parallel commerce search legs and booking workflows across accounts with quota-aware failover.</p>
+        </a>
+        <a class="stack-card" href="https://finance.mohammed-km.in/">
+          <h3>Personal Finance Tracker <span aria-hidden="true">↗</span></h3>
+          <p>Reconciles verified order receipts and travel bookings into categorized local spend history.</p>
+        </a>
+        <a class="stack-card" href="https://brain.mohammed-km.in/">
+          <h3>Digital Brain Architecture <span aria-hidden="true">↗</span></h3>
+          <p>See how routing, browser sessions, approvals, and local state fit together in one workspace.</p>
         </a>
       </div>
     </section>

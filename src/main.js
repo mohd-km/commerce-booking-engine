@@ -1,6 +1,6 @@
 import './topbar.css';
 import './styles.css';
-import { stores, products, compareBasket, evaluateMandate, scenarios, bookingSteps, slots, newBooking, bookingTransition } from './engine.js';
+import { stores, products, compareBasket, evaluateMandate, scenarios, bookingSteps, slots, newBooking, bookingTransition, traceRegions, traceModes, simulateParallelTrace } from './engine.js';
 
 const byId = id => document.getElementById(id);
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
@@ -225,6 +225,44 @@ window.addEventListener('storage', event => {
     renderBooking();
   }
 });
+
+const traceRegion = byId('trace-region');
+const traceMode = byId('trace-mode');
+const faultParkMcp = byId('fault-park-mcp');
+const faultLogin = byId('fault-login');
+const faultTimeout = byId('fault-timeout');
+const traceOutput = byId('trace-output');
+
+traceRegion.innerHTML = traceRegions.map(r => `<option value="${r.code}">${r.name} (${r.city} · ${r.currency})</option>`).join('');
+traceMode.innerHTML = traceModes.map(m => `<option value="${m.id}">${m.label}</option>`).join('');
+
+function renderTrace() {
+  const result = simulateParallelTrace({
+    regionCode: traceRegion.value,
+    mode: traceMode.value,
+    parkPrimaryMcp: faultParkMcp.checked,
+    simulateLoginWall: faultLogin.checked,
+    simulateTimeout: faultTimeout.checked,
+  });
+  const statusLabels = {
+    ready: 'Ready',
+    blocked: 'Policy blocked',
+    login_wall: 'Login wall',
+    timeout: 'Timed out',
+  };
+  traceOutput.innerHTML = `
+    <p class="note">Destination verified: <strong>${result.location}</strong></p>
+    <dl class="trace">${result.legs.map(leg => `<div>
+      <dt>${leg.name} · ${statusLabels[leg.status] || leg.status}</dt>
+      <dd>${leg.route} · ${leg.detail}</dd>
+    </div>`).join('')}</dl>
+    <p class="finding">${result.handoff}</p>`;
+}
+
+for (const el of [traceRegion, traceMode, faultParkMcp, faultLogin, faultTimeout]) {
+  el.addEventListener('change', renderTrace);
+}
+renderTrace();
 
 const tabs = [...document.querySelectorAll('.prototype-tabs [role="tab"]')];
 

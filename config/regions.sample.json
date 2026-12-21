@@ -1,0 +1,388 @@
+{
+  "schemaVersion": "1.0.0",
+  "defaultRegion": "IN",
+  "defaults": {
+    "IN": {
+      "country": "IN",
+      "city": "Bengaluru",
+      "postalCode": "560001",
+      "currency": "INR",
+      "currencySymbol": "₹"
+    },
+    "US": {
+      "country": "US",
+      "city": "New York",
+      "postalCode": "10001",
+      "currency": "USD",
+      "currencySymbol": "$"
+    },
+    "UK": {
+      "country": "UK",
+      "city": "London",
+      "postalCode": "SW1A 1AA",
+      "currency": "GBP",
+      "currencySymbol": "£"
+    },
+    "AE": {
+      "country": "AE",
+      "city": "Dubai",
+      "postalCode": "00000",
+      "currency": "AED",
+      "currencySymbol": "AED"
+    },
+    "EU": {
+      "country": "EU",
+      "city": "Berlin",
+      "postalCode": "10115",
+      "currency": "EUR",
+      "currencySymbol": "€"
+    },
+    "GLOBAL": {
+      "country": "GLOBAL",
+      "city": "Sample City",
+      "postalCode": "00000",
+      "currency": "USD",
+      "currencySymbol": "$"
+    }
+  },
+  "regions": {
+    "IN": {
+      "name": "India",
+      "currency": "INR",
+      "quick": [
+        {
+          "id": "kirana-express",
+          "name": "Kirana Express",
+          "routes": ["mcp"],
+          "neverLoadBrowser": true,
+          "mcp": { "connector": "kirana-mcp", "searchTool": "search_products", "addressesTool": "get_addresses" },
+          "searchUrl": "https://kirana.example.in/search?q={query}",
+          "feeModel": { "deliveryFee": 28, "handlingFee": 5, "minOrder": 99, "freeAbove": 300, "etaMinutes": 15, "estimated": true }
+        },
+        {
+          "id": "local-basket",
+          "name": "Local Basket",
+          "routes": ["mcp", "browser"],
+          "mcp": { "connector": "local-basket-mcp", "searchTool": "search_catalog", "parked": true, "parkedReason": "OAuth registration disabled" },
+          "searchUrl": "https://localbasket.example.in/s?q={query}",
+          "feeModel": { "deliveryFee": 12, "handlingFee": 7, "minOrder": 99, "freeAbove": 225, "etaMinutes": 12, "estimated": true }
+        },
+        {
+          "id": "pantry-lane",
+          "name": "Pantry Lane",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://pantrylane.example.in/search?q={query}",
+          "feeModel": { "deliveryFee": 18, "handlingFee": 9, "minOrder": 149, "freeAbove": 240, "etaMinutes": 20, "estimated": true }
+        }
+      ],
+      "shop": [
+        {
+          "id": "market-india",
+          "name": "Market India",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://market.example.in/s?k={query}",
+          "feeModel": { "deliveryFee": 40, "handlingFee": 0, "minOrder": 0, "freeAbove": 499, "etaMinutes": 1440, "estimated": true }
+        },
+        {
+          "id": "direct-kart",
+          "name": "Direct Kart",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://directkart.example.in/search?q={query}",
+          "feeModel": { "deliveryFee": 40, "handlingFee": 5, "minOrder": 0, "freeAbove": 500, "etaMinutes": 2880, "estimated": true }
+        }
+      ],
+      "book": [
+        {
+          "id": "sky-compare-in",
+          "name": "Sky Compare",
+          "routes": ["mcp", "browser"],
+          "mcp": { "connector": "flights-mcp", "searchTool": "search_flights" },
+          "searchUrl": "https://skycompare.example.in/flights?q={query}",
+          "feeModel": { "deliveryFee": 0, "handlingFee": 299, "minOrder": 0, "freeAbove": 0, "etaMinutes": 0, "estimated": true }
+        },
+        {
+          "id": "rail-portal-in",
+          "name": "Rail Portal",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://rail.example.in/search?q={query}",
+          "feeModel": { "deliveryFee": 0, "handlingFee": 35, "minOrder": 0, "freeAbove": 0, "etaMinutes": 0, "estimated": true }
+        }
+      ],
+      "food": [
+        {
+          "id": "kitchen-run",
+          "name": "Kitchen Run",
+          "routes": ["mcp"],
+          "neverLoadBrowser": true,
+          "mcp": { "connector": "kitchen-mcp", "searchTool": "search_menus", "addressesTool": "get_addresses" },
+          "searchUrl": "https://kitchenrun.example.in/search?q={query}",
+          "feeModel": { "deliveryFee": 35, "handlingFee": 8, "minOrder": 149, "freeAbove": 299, "etaMinutes": 30, "estimated": true }
+        },
+        {
+          "id": "city-bites",
+          "name": "City Bites",
+          "routes": ["mcp", "browser"],
+          "mcp": { "connector": "citybites-mcp", "searchTool": "search_restaurants" },
+          "searchUrl": "https://citybites.example.in/{city}?q={query}",
+          "feeModel": { "deliveryFee": 30, "handlingFee": 6, "minOrder": 149, "freeAbove": 299, "etaMinutes": 28, "estimated": true }
+        }
+      ]
+    },
+    "US": {
+      "name": "United States",
+      "currency": "USD",
+      "quick": [
+        {
+          "id": "metro-cart-us",
+          "name": "Metro Cart",
+          "routes": ["mcp", "browser"],
+          "mcp": { "connector": "metrocart-mcp", "searchTool": "search_items" },
+          "searchUrl": "https://metrocart.example.com/search?q={query}",
+          "feeModel": { "deliveryFee": 4, "handlingFee": 2, "minOrder": 15, "freeAbove": 35, "etaMinutes": 35, "estimated": true }
+        },
+        {
+          "id": "fresh-dash-us",
+          "name": "Fresh Dash",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://freshdash.example.com/s?q={query}",
+          "feeModel": { "deliveryFee": 5, "handlingFee": 2, "minOrder": 10, "freeAbove": 40, "etaMinutes": 25, "estimated": true }
+        }
+      ],
+      "shop": [
+        {
+          "id": "prime-shelf-us",
+          "name": "Prime Shelf",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://primeshelf.example.com/s?k={query}",
+          "feeModel": { "deliveryFee": 6, "handlingFee": 0, "minOrder": 0, "freeAbove": 35, "etaMinutes": 1440, "estimated": true }
+        }
+      ],
+      "book": [
+        {
+          "id": "fare-grid-us",
+          "name": "Fare Grid",
+          "routes": ["mcp", "browser"],
+          "mcp": { "connector": "faregrid-mcp", "searchTool": "search_fares" },
+          "searchUrl": "https://faregrid.example.com/flights?q={query}",
+          "feeModel": { "deliveryFee": 0, "handlingFee": 0, "minOrder": 0, "freeAbove": 0, "etaMinutes": 0, "estimated": true }
+        }
+      ],
+      "food": [
+        {
+          "id": "neighborhood-eats-us",
+          "name": "Neighborhood Eats",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://eats.example.com/search?q={query}",
+          "feeModel": { "deliveryFee": 4, "handlingFee": 3, "minOrder": 12, "freeAbove": 30, "etaMinutes": 32, "estimated": true }
+        }
+      ]
+    },
+    "UK": {
+      "name": "United Kingdom",
+      "currency": "GBP",
+      "quick": [
+        {
+          "id": "highstreet-grocer-uk",
+          "name": "High Street Grocer",
+          "routes": ["mcp", "browser"],
+          "mcp": { "connector": "highstreet-mcp", "searchTool": "search_groceries" },
+          "searchUrl": "https://grocer.example.co.uk/search?q={query}",
+          "feeModel": { "deliveryFee": 3, "handlingFee": 1, "minOrder": 15, "freeAbove": 40, "etaMinutes": 25, "estimated": true }
+        },
+        {
+          "id": "corner-drop-uk",
+          "name": "Corner Drop",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://cornerdrop.example.co.uk/s?q={query}",
+          "feeModel": { "deliveryFee": 2, "handlingFee": 1, "minOrder": 10, "freeAbove": 30, "etaMinutes": 18, "estimated": true }
+        }
+      ],
+      "shop": [
+        {
+          "id": "brit-direct-uk",
+          "name": "Brit Direct",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://britdirect.example.co.uk/s?k={query}",
+          "feeModel": { "deliveryFee": 4, "handlingFee": 0, "minOrder": 0, "freeAbove": 35, "etaMinutes": 1440, "estimated": true }
+        }
+      ],
+      "book": [
+        {
+          "id": "rail-air-uk",
+          "name": "Rail & Air UK",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://travel.example.co.uk/search?q={query}",
+          "feeModel": { "deliveryFee": 0, "handlingFee": 2, "minOrder": 0, "freeAbove": 0, "etaMinutes": 0, "estimated": true }
+        }
+      ],
+      "food": [
+        {
+          "id": "supper-dispatch-uk",
+          "name": "Supper Dispatch",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://supper.example.co.uk/{city}?q={query}",
+          "feeModel": { "deliveryFee": 3, "handlingFee": 2, "minOrder": 12, "freeAbove": 25, "etaMinutes": 30, "estimated": true }
+        }
+      ]
+    },
+    "AE": {
+      "name": "United Arab Emirates",
+      "currency": "AED",
+      "quick": [
+        {
+          "id": "oasis-minutes-ae",
+          "name": "Oasis Minutes",
+          "routes": ["mcp", "browser"],
+          "mcp": { "connector": "oasis-mcp", "searchTool": "search_products" },
+          "searchUrl": "https://oasis.example.ae/search?q={query}",
+          "feeModel": { "deliveryFee": 7, "handlingFee": 2, "minOrder": 30, "freeAbove": 100, "etaMinutes": 18, "estimated": true }
+        },
+        {
+          "id": "marina-mart-ae",
+          "name": "Marina Mart",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://marinamart.example.ae/s?q={query}",
+          "feeModel": { "deliveryFee": 9, "handlingFee": 2, "minOrder": 25, "freeAbove": 80, "etaMinutes": 22, "estimated": true }
+        }
+      ],
+      "shop": [
+        {
+          "id": "gulf-catalog-ae",
+          "name": "Gulf Catalog",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://gulfcatalog.example.ae/s?q={query}",
+          "feeModel": { "deliveryFee": 12, "handlingFee": 0, "minOrder": 0, "freeAbove": 100, "etaMinutes": 1440, "estimated": true }
+        }
+      ],
+      "book": [
+        {
+          "id": "gulf-fares-ae",
+          "name": "Gulf Fares",
+          "routes": ["mcp", "browser"],
+          "mcp": { "connector": "gulffares-mcp", "searchTool": "search_flights" },
+          "searchUrl": "https://gulffares.example.ae/search?q={query}",
+          "feeModel": { "deliveryFee": 0, "handlingFee": 15, "minOrder": 0, "freeAbove": 0, "etaMinutes": 0, "estimated": true }
+        }
+      ],
+      "food": [
+        {
+          "id": "crescent-kitchen-ae",
+          "name": "Crescent Kitchen",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://crescent.example.ae/{city}?q={query}",
+          "feeModel": { "deliveryFee": 8, "handlingFee": 3, "minOrder": 35, "freeAbove": 90, "etaMinutes": 28, "estimated": true }
+        }
+      ]
+    },
+    "EU": {
+      "name": "Europe",
+      "currency": "EUR",
+      "quick": [
+        {
+          "id": "stadt-market-eu",
+          "name": "Stadt Market",
+          "routes": ["mcp", "browser"],
+          "mcp": { "connector": "stadt-mcp", "searchTool": "search_products" },
+          "searchUrl": "https://stadtmarket.example.eu/search?q={query}",
+          "feeModel": { "deliveryFee": 3, "handlingFee": 1, "minOrder": 15, "freeAbove": 40, "etaMinutes": 20, "estimated": true }
+        },
+        {
+          "id": "velo-pantry-eu",
+          "name": "Velo Pantry",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://velopantry.example.eu/s?q={query}",
+          "feeModel": { "deliveryFee": 2, "handlingFee": 1, "minOrder": 12, "freeAbove": 35, "etaMinutes": 22, "estimated": true }
+        }
+      ],
+      "shop": [
+        {
+          "id": "euro-warehouse-eu",
+          "name": "Euro Warehouse",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://warehouse.example.eu/s?k={query}",
+          "feeModel": { "deliveryFee": 5, "handlingFee": 0, "minOrder": 0, "freeAbove": 39, "etaMinutes": 1440, "estimated": true }
+        }
+      ],
+      "book": [
+        {
+          "id": "rail-eu",
+          "name": "Euro Rail & Air",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://travel.example.eu/search?q={query}",
+          "feeModel": { "deliveryFee": 0, "handlingFee": 2, "minOrder": 0, "freeAbove": 0, "etaMinutes": 0, "estimated": true }
+        }
+      ],
+      "food": [
+        {
+          "id": "bistro-courier-eu",
+          "name": "Bistro Courier",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://bistro.example.eu/{city}?q={query}",
+          "feeModel": { "deliveryFee": 3, "handlingFee": 2, "minOrder": 15, "freeAbove": 30, "etaMinutes": 30, "estimated": true }
+        }
+      ]
+    },
+    "GLOBAL": {
+      "name": "Global",
+      "currency": "USD",
+      "quick": [
+        {
+          "id": "sample-grocer",
+          "name": "Sample Grocer",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://grocer.example.com/search?q={query}",
+          "feeModel": { "deliveryFee": 4, "handlingFee": 1, "minOrder": 15, "freeAbove": 35, "etaMinutes": 30, "estimated": true }
+        }
+      ],
+      "shop": [
+        {
+          "id": "sample-store",
+          "name": "Sample Store",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://store.example.com/s?q={query}",
+          "feeModel": { "deliveryFee": 5, "handlingFee": 0, "minOrder": 0, "freeAbove": 35, "etaMinutes": 1440, "estimated": true }
+        }
+      ],
+      "book": [
+        {
+          "id": "sample-travel",
+          "name": "Sample Travel",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://travel.example.com/search?q={query}",
+          "feeModel": { "deliveryFee": 0, "handlingFee": 0, "minOrder": 0, "freeAbove": 0, "etaMinutes": 0, "estimated": true }
+        }
+      ],
+      "food": [
+        {
+          "id": "sample-food",
+          "name": "Sample Food",
+          "routes": ["browser"],
+          "mcp": null,
+          "searchUrl": "https://food.example.com/search?q={query}",
+          "feeModel": { "deliveryFee": 4, "handlingFee": 2, "minOrder": 12, "freeAbove": 30, "etaMinutes": 30, "estimated": true }
+        }
+      ]
+    }
+  }
+}

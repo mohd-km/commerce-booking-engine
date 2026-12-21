@@ -75,6 +75,9 @@ details { margin-top: 12px; }
 summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--accent); font-weight: 500; font-size: 13px; }
 details p { max-width: 77ch; padding: 0 0 8px; color: var(--muted); font-size: 13px; }
 .rule-numbers, .category-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.trace-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.trace-controls select { margin-top: 5px; }
+.trace-toggles { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
 .rule-numbers label, .category-rules label, .scenario-label { display: block; font-size: 13px; font-weight: 500; }
 .rule-numbers input, .category-rules select, #slot { margin-top: 5px; }
 fieldset { margin: 16px 0 0; padding: 9px 0 0; border: 0; border-top: 1px solid var(--line); min-width: 0; }
@@ -215,7 +218,8 @@ body { background: #fff; }
   .device-chrome { grid-template-columns: 1fr; justify-items: center; padding: 7px; }
   .window-address, .window-controls { display: none; }
   .window-status { justify-self: center; }
-  .prototype-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 7px; gap: 4px; }
+  .prototype-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 7px; gap: 4px; }
   .prototype-tabs button { padding: 5px 4px; }
+  .trace-controls { grid-template-columns: 1fr; }
   .demo-section { padding: 8px; }
 }
