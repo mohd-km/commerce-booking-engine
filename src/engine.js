@@ -141,3 +141,198 @@ export function bookingTransition(state, action, options = {}) {
   const messages = ['Found the selected slot.', 'Held the slot and saved the hold.', '','Read the existing receipt and completed the booking.'];
   return changed({ step: step + 1 }, messages[step]);
 }
+
+export const traceRegions = [
+  {
+    code: 'IN', name: 'India', city: 'Bengaluru', postalCode: '560001', currency: 'INR', symbol: '₹',
+    providers: {
+      quick: [
+        { id: 'kirana-express', name: 'Kirana Express', routes: ['mcp'], neverLoadBrowser: true, price: 274, eta: '15 min', url: 'https://kirana.example.in/cart' },
+        { id: 'local-basket', name: 'Local Basket', routes: ['mcp', 'browser'], mcpParked: true, price: 268, eta: '12 min', url: 'https://localbasket.example.in/cart' },
+        { id: 'pantry-lane', name: 'Pantry Lane', routes: ['browser'], price: 289, eta: '20 min', url: 'https://pantrylane.example.in/cart' },
+      ],
+      shop: [
+        { id: 'market-india', name: 'Market India', routes: ['browser'], price: 799, eta: 'Tomorrow', url: 'https://market.example.in/dp/item-1' },
+        { id: 'direct-kart', name: 'Direct Kart', routes: ['browser'], price: 829, eta: '2 days', url: 'https://directkart.example.in/p/item-1' },
+      ],
+      book: [
+        { id: 'sky-compare-in', name: 'Sky Compare', routes: ['mcp', 'browser'], price: 4850, eta: '08:15 non-stop', url: 'https://skycompare.example.in/itinerary' },
+        { id: 'rail-portal-in', name: 'Rail Portal', routes: ['browser'], price: 1120, eta: '06:30 express', url: 'https://rail.example.in/booking' },
+      ],
+      food: [
+        { id: 'kitchen-run', name: 'Kitchen Run', routes: ['mcp'], neverLoadBrowser: true, price: 340, eta: '30 min', url: 'https://kitchenrun.example.in/checkout' },
+        { id: 'city-bites', name: 'City Bites', routes: ['mcp', 'browser'], price: 355, eta: '28 min', url: 'https://citybites.example.in/checkout' },
+      ],
+    },
+  },
+  {
+    code: 'US', name: 'United States', city: 'New York', postalCode: '10001', currency: 'USD', symbol: '$',
+    providers: {
+      quick: [
+        { id: 'metro-cart-us', name: 'Metro Cart', routes: ['mcp', 'browser'], price: 24, eta: '35 min', url: 'https://metrocart.example.com/cart' },
+        { id: 'fresh-dash-us', name: 'Fresh Dash', routes: ['browser'], price: 26, eta: '25 min', url: 'https://freshdash.example.com/cart' },
+      ],
+      shop: [
+        { id: 'prime-shelf-us', name: 'Prime Shelf', routes: ['browser'], price: 39, eta: 'Tomorrow', url: 'https://primeshelf.example.com/dp/item-1' },
+      ],
+      book: [
+        { id: 'fare-grid-us', name: 'Fare Grid', routes: ['mcp', 'browser'], price: 218, eta: '09:40 non-stop', url: 'https://faregrid.example.com/itinerary' },
+      ],
+      food: [
+        { id: 'neighborhood-eats-us', name: 'Neighborhood Eats', routes: ['browser'], price: 29, eta: '32 min', url: 'https://eats.example.com/checkout' },
+      ],
+    },
+  },
+  {
+    code: 'UK', name: 'United Kingdom', city: 'London', postalCode: 'SW1A 1AA', currency: 'GBP', symbol: '£',
+    providers: {
+      quick: [
+        { id: 'highstreet-grocer-uk', name: 'High Street Grocer', routes: ['mcp', 'browser'], price: 19, eta: '25 min', url: 'https://grocer.example.co.uk/cart' },
+        { id: 'corner-drop-uk', name: 'Corner Drop', routes: ['browser'], price: 21, eta: '18 min', url: 'https://cornerdrop.example.co.uk/cart' },
+      ],
+      shop: [
+        { id: 'brit-direct-uk', name: 'Brit Direct', routes: ['browser'], price: 32, eta: 'Tomorrow', url: 'https://britdirect.example.co.uk/dp/item-1' },
+      ],
+      book: [
+        { id: 'rail-air-uk', name: 'Rail & Air UK', routes: ['browser'], price: 78, eta: '10:05 direct', url: 'https://travel.example.co.uk/booking' },
+      ],
+      food: [
+        { id: 'supper-dispatch-uk', name: 'Supper Dispatch', routes: ['browser'], price: 22, eta: '30 min', url: 'https://supper.example.co.uk/checkout' },
+      ],
+    },
+  },
+  {
+    code: 'AE', name: 'UAE', city: 'Dubai', postalCode: '00000', currency: 'AED', symbol: 'AED ',
+    providers: {
+      quick: [
+        { id: 'oasis-minutes-ae', name: 'Oasis Minutes', routes: ['mcp', 'browser'], price: 68, eta: '18 min', url: 'https://oasis.example.ae/cart' },
+        { id: 'marina-mart-ae', name: 'Marina Mart', routes: ['browser'], price: 72, eta: '22 min', url: 'https://marinamart.example.ae/cart' },
+      ],
+      shop: [
+        { id: 'gulf-catalog-ae', name: 'Gulf Catalog', routes: ['browser'], price: 145, eta: 'Tomorrow', url: 'https://gulfcatalog.example.ae/p/item-1' },
+      ],
+      book: [
+        { id: 'gulf-fares-ae', name: 'Gulf Fares', routes: ['mcp', 'browser'], price: 890, eta: '11:20 non-stop', url: 'https://gulffares.example.ae/itinerary' },
+      ],
+      food: [
+        { id: 'crescent-kitchen-ae', name: 'Crescent Kitchen', routes: ['browser'], price: 64, eta: '28 min', url: 'https://crescent.example.ae/checkout' },
+      ],
+    },
+  },
+  {
+    code: 'EU', name: 'Europe', city: 'Berlin', postalCode: '10115', currency: 'EUR', symbol: '€',
+    providers: {
+      quick: [
+        { id: 'stadt-market-eu', name: 'Stadt Market', routes: ['mcp', 'browser'], price: 21, eta: '20 min', url: 'https://stadtmarket.example.eu/cart' },
+        { id: 'velo-pantry-eu', name: 'Velo Pantry', routes: ['browser'], price: 23, eta: '22 min', url: 'https://velopantry.example.eu/cart' },
+      ],
+      shop: [
+        { id: 'euro-warehouse-eu', name: 'Euro Warehouse', routes: ['browser'], price: 36, eta: 'Tomorrow', url: 'https://warehouse.example.eu/dp/item-1' },
+      ],
+      book: [
+        { id: 'rail-eu', name: 'Euro Rail & Air', routes: ['browser'], price: 89, eta: '09:15 ICE', url: 'https://travel.example.eu/booking' },
+      ],
+      food: [
+        { id: 'bistro-courier-eu', name: 'Bistro Courier', routes: ['browser'], price: 24, eta: '30 min', url: 'https://bistro.example.eu/checkout' },
+      ],
+    },
+  },
+];
+
+export const traceModes = [
+  { id: 'quick', label: 'Quick commerce' },
+  { id: 'shop', label: 'Online shopping' },
+  { id: 'book', label: 'Travel & bookings' },
+  { id: 'food', label: 'Food delivery' },
+];
+
+export function simulateParallelTrace({
+  regionCode = 'IN',
+  mode = 'quick',
+  parkPrimaryMcp = false,
+  simulateLoginWall = false,
+  simulateTimeout = false,
+} = {}) {
+  const region = traceRegions.find(r => r.code === regionCode) || traceRegions[0];
+  const providers = region.providers[mode] || region.providers.quick;
+  let loginApplied = false;
+  let timeoutApplied = false;
+
+  const legs = providers.map((provider, index) => {
+    const prefersMcp = provider.routes[0] === 'mcp';
+    const parked = provider.mcpParked || (parkPrimaryMcp && prefersMcp && index === 0);
+    if (prefersMcp && !parked) {
+      return {
+        id: provider.id,
+        name: provider.name,
+        route: 'MCP (on-demand)',
+        mediaBlocked: false,
+        status: 'ready',
+        detail: `${region.symbol}${provider.price} · ${provider.eta}`,
+        price: provider.price,
+        url: provider.url,
+      };
+    }
+    if (parked && provider.neverLoadBrowser) {
+      return {
+        id: provider.id,
+        name: provider.name,
+        route: 'MCP only',
+        mediaBlocked: false,
+        status: 'blocked',
+        detail: 'MCP parked · browser load blocked by policy',
+        price: null,
+        url: provider.url,
+      };
+    }
+    if (simulateLoginWall && !loginApplied) {
+      loginApplied = true;
+      return {
+        id: provider.id,
+        name: provider.name,
+        route: parked ? 'Fallback → Zero-image browser' : 'Zero-image browser',
+        mediaBlocked: true,
+        status: 'login_wall',
+        detail: 'Sign-in wall · handed to operator ladder (other legs continue)',
+        price: null,
+        url: provider.url,
+      };
+    }
+    if (simulateTimeout && !timeoutApplied && index === providers.length - 1) {
+      timeoutApplied = true;
+      return {
+        id: provider.id,
+        name: provider.name,
+        route: 'Zero-image browser',
+        mediaBlocked: true,
+        status: 'timeout',
+        detail: 'Stopped at 60s cap · not mislabeled as out of stock',
+        price: null,
+        url: provider.url,
+      };
+    }
+    return {
+      id: provider.id,
+      name: provider.name,
+      route: parked ? 'Fallback → Zero-image browser' : 'Zero-image browser',
+      mediaBlocked: true,
+      status: 'ready',
+      detail: `${region.symbol}${provider.price} · ${provider.eta} · images/fonts blocked`,
+      price: provider.price,
+      url: provider.url,
+    };
+  });
+
+  const ready = legs.filter(l => l.status === 'ready').sort((a, b) => a.price - b.price);
+  const winner = ready[0] || null;
+  return {
+    location: `${region.city} ${region.postalCode}, ${region.name} (${region.currency})`,
+    symbol: region.symbol,
+    mode,
+    legs,
+    winner,
+    handoff: winner
+      ? `Stage ${winner.name} checkout link (${region.symbol}${winner.price}) for owner confirmation; never auto-submit COD or payment.`
+      : 'No quote ready — surface gated or timed-out legs honestly without retrying blindly.',
+  };
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compareCatalogs, mcpCatalog, packSize } from '../lib/catalog.js';
+import { browserCatalog, compareCatalogs, mcpCatalog, packSize } from '../lib/catalog.js';
 
 test('normalizes multipacks and comparable base units', () => {
   assert.deepEqual(packSize('250 ml x 2'), {quantity: .5, unit: 'L'});
@@ -51,4 +51,24 @@ test('a missing catalog search cannot dispatch another advertised action', async
   const result = await compareCatalogs('rice',[adapter]);
   assert.equal(called,false);
   assert.equal(result.catalogs[0].status,'unavailable');
+});
+
+test('browserCatalog enforces zero-image blockMedia and neverLoadBrowser policy', async () => {
+  let receivedOptions = null;
+  const live = browserCatalog({
+    id: 'browser-store',
+    async run(query, options) {
+      receivedOptions = options;
+      return [{ name: `${query} pack`, pack: '1 kg', priceMinor: 6100 }];
+    },
+  });
+  const blocked = browserCatalog({
+    id: 'blocked-store',
+    neverLoadBrowser: true,
+    async run() { throw Error('should not execute'); },
+  });
+  const result = await compareCatalogs('rice', [live, blocked]);
+  assert.equal(receivedOptions.blockMedia, true);
+  assert.equal(result.catalogs[0].status, 'ready');
+  assert.equal(result.catalogs[1].status, 'unavailable');
 });

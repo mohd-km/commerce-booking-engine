@@ -1,6 +1,6 @@
 {
   "name": "commerce-booking-engine",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,7 +14,7 @@
   "devDependencies": {
     "vite": "^6.4.3"
   },
-  "description": "Local SQLite mandate gate and multi-store comparison tools for commerce agents",
+  "description": "Geography-adaptive parallel commerce & booking orchestrator with zero-image search, local SQLite mandate gate, checkout handoff, and crash-safe reconciliation",
   "license": "MIT",
   "engines": {
     "node": ">=22.13.0"
@@ -24,10 +24,12 @@
   },
   "exports": {
     ".": "./lib/state.cjs",
-    "./catalog": "./lib/catalog.js"
+    "./catalog": "./lib/catalog.js",
+    "./orchestrator": "./lib/orchestrator.js"
   },
   "files": [
     "bin/",
+    "config/regions.sample.json",
     "lib/",
     "src/engine.js",
     "docs/screenshot-desktop.png"
