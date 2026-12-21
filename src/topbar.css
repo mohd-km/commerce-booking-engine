@@ -279,9 +279,7 @@ html { scroll-behavior: smooth; }
     text-overflow: ellipsis;
     box-sizing: border-box;
   }
-  .mkm-secnav-link:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
+  
   .mkm-secnav-link.is-active {
     background: #ffffff;
     border-color: #d4d4d0;
