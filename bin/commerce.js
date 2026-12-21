@@ -13,7 +13,7 @@ const dbFile = process.env.COMMERCE_DB || resolve('data', 'commerce.sqlite');
 
 function demo(store) {
   const runId = randomUUID();
-  const identity = { owner: 'demo-operator', account: runId, place: 'demo-area', currency: 'INR' };
+  const identity = { owner: 'demo-operator', account: runId, place: 'demo-area', currency: (process.env.COMMERCE_DEMO_CURRENCY || 'USD').toUpperCase() };
   const time = Date.now();
   const run = store.createRun({ ...identity, id: runId, need: 'Hold a sample dinner slot', done_when: 'Receipt verified' });
   const mandate = store.grant({

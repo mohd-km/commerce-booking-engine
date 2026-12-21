@@ -24,6 +24,8 @@ test('normalizes country codes and enforces pre-search destination resolution', 
   assert.equal(uk.currency, 'GBP');
   assert.equal(uk.city, 'Manchester');
   assert.equal(uk.postalCode, 'M1 1AE');
+  assert.equal(resolveGeography({ country: 'GB', city: 'Manchester' }, config).postalCode, '');
+  assert.equal(resolveGeography({}, config).country, 'GLOBAL');
   assert.throws(() => assertLocationResolved({ country: 'IN', city: '', postalCode: '', address: '' }), /Location gate/);
 });
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "defaultRegion": "IN",
+  "defaultRegion": "GLOBAL",
   "defaults": {
     "IN": {
       "country": "IN",
