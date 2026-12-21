@@ -69,3 +69,5 @@ This engine runs standalone on a single machine and connects cleanly with siblin
 ## License
 
 [MIT](LICENSE)
+
+The sample catalog defaults to fictional global listings. Set `defaultRegion` in your own catalog and provide a delivery location for real searches. The SQLite demo uses USD unless `COMMERCE_DEMO_CURRENCY` specifies another ISO currency code.
