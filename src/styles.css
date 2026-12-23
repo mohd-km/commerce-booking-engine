@@ -1,7 +1,7 @@
 :root {
   color: #111;
   background: #fafaf9;
-  font: 400 15px/1.5 Inter, system-ui, sans-serif;
+  font: 400 15px/1.6 Inter, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   color-scheme: light;
   --line: #e5e5e3;
@@ -144,8 +144,7 @@ body { background: #fff; }
 }
 .showcase-hero h1 { margin-bottom: 12px; }
 .showcase-hero p { color: #414844; }
-.showcase-hero > div > p:first-of-type { font-size: 17px; line-height: 1.55; }
-.showcase-hero .hero-note { margin: 12px 0 20px; font-size: 14px; color: var(--muted); }
+.showcase-hero .hero-thesis { font-size: 16px; line-height: 1.65; margin-bottom: 20px; }
 .showcase-button {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
   padding: 8px 17px; border-radius: 8px; background: var(--accent);
@@ -254,7 +253,6 @@ body { background: #fff; }
   .hero-ledger { display: none; }
 }
 @media (max-width: 640px) {
-  .mkm-brand-name { font-size: 17px; }
   .showcase-hero { padding: 25px 1px 28px; }
   .showcase-section { padding-inline: 1px; }
   .showcase-heading { gap: 8px; margin-bottom: 12px; }
@@ -270,7 +268,7 @@ body { background: #fff; }
 
 /* Keep both destinations together at the foot of each card. */
 .surface-card { display: flex; flex-direction: column; min-width: 0; }
-.surface-card p { font-size: 15px; line-height: 1.55; }
+.surface-card p { font-size: 15px; line-height: 1.6; }
 
 .tool-actions {
   display: flex;
