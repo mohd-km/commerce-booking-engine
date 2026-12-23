@@ -173,7 +173,6 @@ html { scroll-behavior: smooth; }
     min-width: 0;
   }
   .mkm-brand-name {
-    font-size: clamp(14.5px, 4.1vw, 17px);
     line-height: 1.18;
   }
   .mkm-topbar-projects {
