@@ -40,14 +40,14 @@
     <div class="showcase-hero">
       <div>
         <h1>Agentic Commerce &amp; Booking Engine</h1>
-        <p>Resolve the destination first, fan out MCP and zero-image browser legs in parallel, enforce spend caps in SQLite, stage checkout links for owner confirmation, and recover interrupted bookings without duplicates.</p>
-        <p class="hero-note">The prototype runs on fictional sample catalogs. Download the MIT open-source edition and plug in your own providers, caps, approval webhook, and local SQLite ledger.</p>
+        <p>Comparing prices across stores takes time, and extra fees can push you over budget. Try a sample basket to compare totals and see which orders need your approval.</p>
+        <p class="hero-note">The demo uses fictional stores and prices. No orders are placed.</p>
         <a class="showcase-button" href="#prototype">Try the prototype</a>
       </div>
       <aside class="hero-ledger" aria-label="Sample booking decision">
         <p class="ledger-label">Sample commerce run</p>
         <dl>
-          <div><dt>Destination gate</dt><dd>Verified <span>before search</span></dd></div>
+          <div><dt>Delivery address</dt><dd>Verified <span>before search</span></dd></div>
           <div><dt>Quoted total</dt><dd>₹380 <span>of ₹500 cap</span></dd></div>
           <div><dt>Checkout &amp; recovery</dt><dd><strong>Staged link · receipt verified</strong></dd></div>
         </dl>
@@ -57,7 +57,7 @@
     <section id="prototype" data-mkm-section aria-labelledby="prototype-title" class="showcase-section">
       <div class="showcase-heading">
         <h2 id="prototype-title">Interactive Prototype</h2>
-        <p>Compare full landed baskets, test spend mandates, recover a dropped booking, or trace geography-adaptive parallel routing.</p>
+        <p>Compare totals with delivery fees, try a spending limit or resume an interrupted booking.</p>
       </div>
       <div class="device-frame">
         <div class="device-chrome" aria-hidden="true">
@@ -75,7 +75,7 @@
           <section id="basket" class="demo-section" role="tabpanel" aria-labelledby="select-basket">
       <div class="section-head">
         <div>
-          <h2 id="basket-title">Multi-store basket comparator</h2>
+          <h2 id="basket-title">Compare store prices</h2>
           <p>Change quantities or switch to peak hours to see when splitting the basket pays.</p>
         </div>
         <label class="toggle"><input id="peak" type="checkbox"> Peak hours</label>
@@ -242,44 +242,62 @@
         <article class="surface-card" style="--card-accent: #0f766e;">
           <div>
             <h3>Agent Browser Bridge</h3>
-            <p>Runs zero-image browser legs across PC and cloud hosts and hands off login walls or CAPTCHAs cleanly.</p>
+            <p>Read a web page without disturbing your open tabs.</p>
           </div>
-          <div><a href="https://browser.mohammed-km.in/" class="surface-btn">View</a></div>
+          <div class="tool-actions">
+                  <a class="surface-btn" href="https://browser.mohammed-km.in">View</a>
+                  <a class="surface-btn" href="https://github.com/mohd-km/agent-browser-bridge">GitHub</a>
+                </div>
         </article>
         <article class="surface-card" style="--card-accent: #4f46e5;">
           <div>
             <h3>MCP Connector Hub</h3>
-            <p>Discovers store and travel MCP connectors on demand, calls only the search tool, and unloads idle sessions.</p>
+            <p>Connect several apps to the same set of tools.</p>
           </div>
-          <div><a href="https://mcp.mohammed-km.in/" class="surface-btn">View</a></div>
+          <div class="tool-actions">
+                  <a class="surface-btn" href="https://mcp.mohammed-km.in">View</a>
+                  <a class="surface-btn" href="https://github.com/mohd-km/mcp-connector-hub">GitHub</a>
+                </div>
         </article>
         <article class="surface-card" style="--card-accent: #d97706;">
           <div>
             <h3>Memory Hub</h3>
-            <p>Surfaces flagged spend approvals, staged checkout links, and unresolved booking holds in one queue.</p>
+            <p>Review requests, approve actions and track unfinished tasks.</p>
           </div>
-          <div><a href="https://hub.mohammed-km.in/" class="surface-btn">View</a></div>
+          <div class="tool-actions">
+                  <a class="surface-btn" href="https://hub.mohammed-km.in">View</a>
+                  <a class="surface-btn" href="https://github.com/mohd-km/memory-hub">GitHub</a>
+                </div>
         </article>
         <article class="surface-card" style="--card-accent: #7c3aed;">
           <div>
             <h3>Multi-Node Agent Engine</h3>
-            <p>Dispatches parallel commerce search legs and booking workflows across accounts with quota-aware failover.</p>
+            <p>Choose a computer to run a task and track its progress.</p>
           </div>
-          <div><a href="https://engine.mohammed-km.in/" class="surface-btn">View</a></div>
+          <div class="tool-actions">
+                  <a class="surface-btn" href="https://engine.mohammed-km.in">View</a>
+                  <a class="surface-btn" href="https://github.com/mohd-km/agent-engine">GitHub</a>
+                </div>
         </article>
         <article class="surface-card" style="--card-accent: #047857;">
           <div>
             <h3>Personal Finance Tracker</h3>
-            <p>Reconciles verified order receipts and travel bookings into categorized local spend history.</p>
+            <p>Track spending and see how much of your budget remains.</p>
           </div>
-          <div><a href="https://finance.mohammed-km.in/" class="surface-btn">View</a></div>
+          <div class="tool-actions">
+                  <a class="surface-btn" href="https://finance.mohammed-km.in">View</a>
+                  <a class="surface-btn" href="https://github.com/mohd-km/finance-tracker">GitHub</a>
+                </div>
         </article>
         <article class="surface-card" style="--card-accent: #1e40af;">
           <div>
             <h3>Digital Brain Architecture</h3>
-            <p>See how routing, browser sessions, approvals, and local state fit together in one workspace.</p>
+            <p>Explore how the apps share notes and keep track of work.</p>
           </div>
-          <div><a href="https://brain.mohammed-km.in/" class="surface-btn">View</a></div>
+          <div class="tool-actions">
+                  <a class="surface-btn" href="https://brain.mohammed-km.in">View</a>
+                  <a class="surface-btn" href="https://github.com/mohd-km?tab=repositories&amp;type=public">GitHub</a>
+                </div>
         </article>
       </div>
     </section>
