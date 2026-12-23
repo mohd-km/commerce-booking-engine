@@ -1,3 +1,4 @@
+import './section-nav.js';
 import './topbar.css';
 import './styles.css';
 import { stores, products, compareBasket, evaluateMandate, scenarios, bookingSteps, slots, newBooking, bookingTransition, traceRegions, traceModes, simulateParallelTrace } from './engine.js';
@@ -311,80 +312,3 @@ if (navigator.clipboard) {
     }
   });
 }
-
-const header = document.querySelector('.mkm-topbar');
-const track = document.querySelector('.mkm-secnav-track');
-const slider = track.querySelector('.mkm-secnav-slider');
-const links = [...track.querySelectorAll('a')];
-const sections = links.map(link => byId(link.hash.slice(1)));
-let active = -1;
-let requested = links.findIndex(link => link.hash === location.hash);
-let scheduled = false;
-function syncNavigation() {
-  scheduled = false;
-  const headerBottom = header.getBoundingClientRect().bottom;
-  const last = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  const current = Math.max(0, sections.findLastIndex(section =>
-    section.getBoundingClientRect().top <= headerBottom + 32));
-  const index = last ? (requested >= current ? requested : sections.length - 1) : current;
-  if (index !== active) {
-    active = index;
-    links.forEach((link, i) => {
-      link.classList.toggle('is-active', i === index);
-      if (i === index) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  const link = links[index];
-  slider.style.width = `${link.offsetWidth}px`;
-  slider.style.transform = `translateX(${link.offsetLeft - 4}px)`;
-  slider.style.opacity = '1';
-  track.classList.add('has-slider');
-}
-
-function scheduleNavigation() {
-  if (!scheduled) {
-    scheduled = true;
-    requestAnimationFrame(syncNavigation);
-  }
-}
-
-function inspectHash() {
-  requested = links.findIndex(link => link.hash === location.hash);
-  scheduleNavigation();
-}
-
-function followReadingPosition() {
-  if (requested === -1) return;
-  requested = -1;
-  scheduleNavigation();
-}
-
-window.addEventListener('hashchange', inspectHash);
-window.addEventListener('scroll', scheduleNavigation, { passive: true });
-window.addEventListener('wheel', followReadingPosition, { passive: true });
-window.addEventListener('touchmove', followReadingPosition, { passive: true });
-window.addEventListener('keydown', event => {
-  if (event.target === document.body && ['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', ' '].includes(event.key)) {
-    followReadingPosition();
-  }
-});
-const headerObserver = new ResizeObserver(() => {
-  document.documentElement.style.setProperty('--header-jump', `${header.offsetHeight + 14}px`);
-  scheduleNavigation();
-});
-headerObserver.observe(header);
-document.fonts.ready.then(scheduleNavigation);
-syncNavigation();
-
-// Keep section links shareable while leaving in-page navigation out of history.
-document.addEventListener('click', event => {
-  const link = event.target.closest('.mkm-secnav a[href^="#"], .hero a[href^="#"], a[href="#prototype"]');
-  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const section = document.getElementById(link.hash.slice(1));
-  if (!section) return;
-  event.preventDefault();
-  requested = links.indexOf(link);
-  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-  section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-});
