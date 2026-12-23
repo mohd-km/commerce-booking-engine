@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Geography-adaptive parallel commerce & booking engine with zero-image search, local SQLite mandate gate, checkout link handoff, and crash-safe recovery.">
+  <meta name="description" content="The cheapest grocery basket can cost more once two stores charge delivery. This engine checks providers in parallel for groceries, flights, dining and local services. It compares what you would actually pay, including delivery fees and surcharges.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,8 +40,9 @@
     <div class="showcase-hero">
       <div>
         <h1>Agentic Commerce &amp; Booking Engine</h1>
-        <p>Comparing prices across stores takes time, and extra fees can push you over budget. Try a sample basket to compare totals and see which orders need your approval.</p>
-        <p class="hero-note">The demo uses fictional stores and prices. No orders are placed.</p>
+        <p class="hero-thesis">The cheapest grocery basket can cost more once two stores charge delivery. This engine checks providers in parallel for groceries, flights, dining and local services. It compares what you would actually pay, including delivery fees and surcharges.</p>
+        <p class="hero-thesis">It blocks orders above your spending limit, flags sudden price increases and locks repeat attempts while it checks for a receipt. You always review the final total and approve any real payment yourself.</p>
+        <p class="hero-note">Switch on Peak hours and compare the cost of one delivery with a split basket. The demo uses fictional prices.</p>
         <a class="showcase-button" href="#prototype">Try the prototype</a>
       </div>
       <aside class="hero-ledger" aria-label="Sample booking decision">
@@ -138,7 +139,7 @@
     <section id="booking" class="demo-section" role="tabpanel" aria-labelledby="select-booking" hidden>
       <div class="section-head">
         <div>
-          <h2 id="booking-title">Resumable booking state machine</h2>
+          <h2 id="booking-title">Resume a booking</h2>
           <p>Hold a sample dinner slot. Pause midway or drop the confirmation reply, then resume from the saved checkpoint.</p>
         </div>
       </div>
@@ -172,8 +173,8 @@
     <section id="trace" class="demo-section" role="tabpanel" aria-labelledby="select-trace" hidden>
       <div class="section-head">
         <div>
-          <h2 id="trace-title">Geography-adaptive parallel trace</h2>
-          <p>Switch destination market or inject faults to inspect MCP-first routing, zero-image browser fallback, and checkout handoff.</p>
+          <h2 id="trace-title">Compare searches by location</h2>
+          <p>Change the destination or simulate a failed search to see which stores return a usable quote.</p>
         </div>
       </div>
       <div class="two-col">
@@ -209,23 +210,23 @@
     <section id="how-it-works" data-mkm-section aria-labelledby="architecture-title" class="showcase-section">
       <div class="showcase-heading">
         <h2 id="architecture-title">How It Works</h2>
-        <p>Verify destination first, query local stores in parallel without heavy media, check permission in SQLite, and reconcile before retrying.</p>
+        <p>Follow a quote from the first price check through checkout and confirmation.</p>
       </div>
       <ol class="architecture-flow">
         <li>
-          <span class="flow-label">Geography &amp; Search</span>
-          <h3>Parallel zero-image fan-out</h3>
-          <p>Resolve country, postal code, and currency from your region config. Run MCP-first with zero-image browser fallback, bounded 60s timeouts, and landed total comparison.</p>
+          <span class="flow-label">Compare offers</span>
+          <h3>Price the whole order</h3>
+          <p>After checking the destination, the engine queries local providers at the same time. For groceries it tests every way to split the basket, charging delivery once per store and applying each store’s free delivery threshold.</p>
         </li>
         <li>
-          <span class="flow-label">Mandate &amp; Handoff</span>
-          <h3>Check permission &amp; stage links</h3>
-          <p>Verify account, scope, fresh quote, and cumulative spend cap in one SQLite transaction. Stage COD or pay-on-delivery links for owner confirmation instead of auto-submitting.</p>
+          <span class="flow-label">Review payment</span>
+          <h3>Check the latest quote</h3>
+          <p>Before checkout, the engine compares the latest price with the original quote and counts fees against the remaining budget. A price spike needs review. An order over the limit stops even if you approved an earlier quote.</p>
         </li>
         <li>
-          <span class="flow-label">Reconciliation</span>
-          <h3>Recover without duplicates</h3>
-          <p>Every attempt gets a deterministic operation key. If a reply drops, the account stays locked until destination readback proves an existing receipt or confirms no effect.</p>
+          <span class="flow-label">Check the receipt</span>
+          <h3>Recover a missing confirmation</h3>
+          <p>Each booking gets a unique reference. If the connection drops after you confirm, the engine checks the provider for a receipt under that reference. It blocks another attempt until it knows whether the first one went through.</p>
         </li>
       </ol>
     </section>
