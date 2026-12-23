@@ -46,7 +46,7 @@ function renderBasket() {
     else finding = 'Both plans cost the same. One cart needs fewer checkouts.';
   }
   comparison.innerHTML = `
-    <div class="price-key" aria-hidden="true"><span><i class="swatch"></i>Items</span><span><i class="swatch fees"></i>Fees</span></div>
+    <div class="price-key" aria-hidden="true"><span><span class="swatch"></span>Items</span><span><span class="swatch fees"></span>Fees</span></div>
     ${rows.map(({ name, plan }) => plan ? `<div class="price-row">
       <span>${name}${plan === single ? ' · best single' : ''}</span><strong>${money(plan.total)}</strong>
       <div class="meter" aria-hidden="true"><span class="meter-items" style="width:${plan.items / max * 100}%"></span><span class="meter-fees" style="width:${(plan.total - plan.items) / max * 100}%"></span></div>
@@ -376,3 +376,15 @@ const headerObserver = new ResizeObserver(() => {
 headerObserver.observe(header);
 document.fonts.ready.then(scheduleNavigation);
 syncNavigation();
+
+// Keep section links shareable while leaving in-page navigation out of history.
+document.addEventListener('click', event => {
+  const link = event.target.closest('.mkm-secnav a[href^="#"], .hero a[href^="#"], a[href="#prototype"]');
+  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section = document.getElementById(link.hash.slice(1));
+  if (!section) return;
+  event.preventDefault();
+  requested = links.indexOf(link);
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+});
