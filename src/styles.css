@@ -13,7 +13,7 @@
 body { margin: 0; }
 h1, h2, h3 { font-family: Caudex, Georgia, serif; font-weight: 700; line-height: 1.18; }
 h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.025em; }
-h2 { margin: 0 0 5px; font-size: 24px; letter-spacing: -.018em; }
+h2 { margin: 0 0 5px; font-size: 18px; letter-spacing: -.018em; }
 h3 { margin: 0 0 8px; font-size: 18px; }
 h4 { margin: 18px 0 6px; font-size: 13px; font-weight: 600; }
 p { margin: 0; }
@@ -166,7 +166,7 @@ body { background: #fff; }
 .hero-ledger dd strong { color: var(--accent); }
 .showcase-section { padding: clamp(26px, 4vw, 54px) 0; }
 .showcase-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: start; margin-bottom: 21px; }
-.showcase-heading h2 { margin: 0; font-size: 24px; }
+.showcase-heading h2 { margin: 0; font-size: 18px; }
 .showcase-heading p { color: var(--muted); }
 .device-frame { border: 1px solid #d5dad6; border-radius: 16px; overflow: clip; background: #f8f9f7; box-shadow: 0 12px 28px #15281c12; }
 .device-chrome {
@@ -184,7 +184,7 @@ body { background: #fff; }
 .prototype-tabs button { padding: 6px 14px; background: #f6f7f5; }
 .prototype-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
 .demo-section { padding: 16px; border-top: none; }
-.demo-section .section-head h2 { font-size: 21px; }
+.demo-section .section-head h2 { font-size: 18px; }
 .demo-section[hidden] { display: none; }
 .architecture-flow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
 .architecture-flow li, .source-notes { padding: 16px; border: 1px solid var(--line); border-radius: 10px; }
@@ -315,4 +315,35 @@ body { background: #fff; }
 .tool-actions .mkm-gh-link:focus-visible {
   color: #111111;
   background: #f4f4f2;
+}
+
+.oss-banner {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 14px;
+  padding: 24px 28px;
+}
+
+.oss-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  background: #047857;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.oss-cta:hover {
+  background: #065f46;
+  color: #ffffff;
+  text-decoration: none;
 }
