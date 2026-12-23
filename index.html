@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The cheapest grocery basket can cost more once two stores charge delivery. This engine checks providers in parallel for groceries, flights, dining and local services. It compares what you would actually pay, including delivery fees and surcharges.">
+  <meta name="description" content="Compare grocery prices after delivery fees, check a quote against your limit and recover a missing booking confirmation in a demo.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,8 +40,8 @@
     <div class="showcase-hero">
       <div>
         <h1>Agentic Commerce &amp; Booking Engine</h1>
-        <p class="hero-thesis">The cheapest grocery basket can cost more once two stores charge delivery. This engine checks providers in parallel for groceries, flights, dining and local services. It compares what you would actually pay, including delivery fees and surcharges.</p>
-        <p class="hero-thesis">It blocks orders above your spending limit, flags sudden price increases and locks repeat attempts while it checks for a receipt. You always review the final total and approve any real payment yourself.</p>
+        <p class="hero-thesis">A cheaper basket can cost more once a second store charges delivery. I built a comparison tool that checks stores in parallel, adds each store’s fees and lets me set how much I need to save before splitting an order is worthwhile.</p>
+        <p class="hero-thesis">Before checkout it checks the latest quote against my limit. If a booking confirmation goes missing, it looks for the original receipt before another attempt. The demo uses fictional prices and reservations. Real payments stay with the buyer.</p>
         <p class="hero-note">Switch on Peak hours and compare the cost of one delivery with a split basket. The demo uses fictional prices.</p>
         <a class="showcase-button" href="#prototype">Try the prototype</a>
       </div>
@@ -94,14 +94,14 @@
       </div>
       <details>
         <summary>How the comparison works</summary>
-        <p>Each unit can go to any of the three stores. The engine prices every allocation, adds fees once per used store, and waives delivery only when that store’s subtotal reaches its own threshold. Ties favour fewer checkouts.</p>
+        <p>The sample tests every split and charges delivery once per store. A tie favours fewer checkouts. A price rise can trigger review, but approval cannot override the spending limit.</p>
       </details>
     </section>
 
     <section id="mandate" class="demo-section" role="tabpanel" aria-labelledby="select-mandate" hidden>
       <div class="section-head">
         <div>
-          <h2 id="mandate-title">Spend &amp; mandate approval gate</h2>
+          <h2 id="mandate-title">Spending limit and approval</h2>
           <p>Set the agent’s limits, then run a sample request to see which rules decide its outcome.</p>
         </div>
       </div>
@@ -132,7 +132,7 @@
       </div>
       <details>
         <summary>How the gate decides</summary>
-        <p>A block overrides a flag. Flags require approval before execution. The spend cap includes all fees. Price increases are measured from the reference quote. A repeat at or inside the configured window is blocked. Set the window to zero to disable the repeat rule.</p>
+        <p>The limit includes all fees. Price increases are measured from the reference quote. Set the repeat window to zero to disable that check.</p>
       </details>
     </section>
 
@@ -166,7 +166,7 @@
       </div>
       <details>
         <summary>Why a retry does not double-book</summary>
-        <p>The simulation records the reservation under one stable booking key. If the reply is lost, Resume looks up that key and reads the existing receipt. The checkpoint and simulated provider receipt are saved together in this browser.</p>
+        <p>Drop the confirmation reply, then resume. The demo looks up the original booking reference in this browser. A real provider connection needs a way to check that same reference before trying again.</p>
       </details>
     </section>
 
@@ -179,7 +179,7 @@
       </div>
       <div class="two-col">
         <article class="panel">
-          <h3>Destination &amp; fault controls</h3>
+          <h3>Delivery area and sample failures</h3>
           <div class="trace-controls">
             <label class="scenario-label">Region &amp; currency<select id="trace-region"></select></label>
             <label class="scenario-label">Commerce mode<select id="trace-mode"></select></label>
@@ -200,7 +200,7 @@
       </div>
       <details>
         <summary>How parallel search stays fast and safe</summary>
-        <p>Destination city and postal code are verified before any store search runs. Browser fallback legs block images, fonts, and media at the network layer and extract only structured text fields and exact checkout URLs. Blank, timed-out, or login-walled tabs are reported separately from verified out-of-stock items.</p>
+        <p>Check the delivery area first. Compare a store that reports an item sold out with one that never returns a price. Only the first result tells you anything about stock.</p>
       </details>
     </section>
         </div>
@@ -216,7 +216,7 @@
         <li>
           <span class="flow-label">Compare offers</span>
           <h3>Price the whole order</h3>
-          <p>After checking the destination, the engine queries local providers at the same time. For groceries it tests every way to split the basket, charging delivery once per store and applying each store’s free delivery threshold.</p>
+          <p>The engine checks the delivery area, then asks each store for a price.</p>
         </li>
         <li>
           <span class="flow-label">Review payment</span>
@@ -226,7 +226,7 @@
         <li>
           <span class="flow-label">Check the receipt</span>
           <h3>Recover a missing confirmation</h3>
-          <p>Each booking gets a unique reference. If the connection drops after you confirm, the engine checks the provider for a receipt under that reference. It blocks another attempt until it knows whether the first one went through.</p>
+          <p>The recovery example uses a saved receipt. A real provider connection needs to look up that reference.</p>
         </li>
       </ol>
     </section>
@@ -237,13 +237,13 @@
           <div class="section-kicker">OPEN-SOURCE DIGITAL BRAIN</div>
           <h2 id="connected-tools-heading">Connected Tools</h2>
         </div>
-        <p>Runs standalone on one machine, and connects cleanly with these sibling open-source tools when you want end-to-end agent commerce.</p>
+        <p>Run the demo on its own or explore the tools that can help compare prices and review a purchase.</p>
       </div>
       <div class="surfaces-grid">
         <article class="surface-card" style="--card-accent: #0f766e;">
           <div>
             <h3>Agent Browser Bridge</h3>
-            <p>Read a web page without disturbing your open tabs.</p>
+            <p>Read a public page directly or give an interactive form its own tab.</p>
           </div>
           <div class="tool-actions">
             <a class="mkm-view" href="https://browser.mohammed-km.in">View</a>
