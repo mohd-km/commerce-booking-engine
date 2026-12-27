@@ -1,4 +1,5 @@
 import './section-nav.js';
+import { CATEGORIES, SAMPLE_ITEMS, buildReviewCard, createRepository, dryRunAll, promptSlice, resolvePreferences, setPreference } from '../lib/preferences.js';
 import './topbar.css';
 import './styles.css';
 import { stores, products, compareBasket, evaluateMandate, scenarios, bookingSteps, slots, newBooking, bookingTransition, traceRegions, traceModes, simulateParallelTrace } from './engine.js';
@@ -312,3 +313,58 @@ if (navigator.clipboard) {
     }
   });
 }
+
+// Preferences: saved per category, with this-order overrides, a short agent note and a zero-spend review card.
+const prefCategory = byId('prefs-category');
+const prefKey = byId('prefs-key');
+const prefValue = byId('prefs-value');
+const prefKeys = ['delivery', 'budget_style', 'brand', 'diet', 'seat', 'party_size', 'language'];
+const prefLabels = { delivery: 'Delivery window', budget_style: 'Budget style', brand: 'Preferred brand', diet: 'Diet', seat: 'Seat or table', party_size: 'Party size', language: 'Language' };
+let prefRepo = setPreference(setPreference(setPreference(createRepository(), null, 'language', 'English'), 'groceries', 'delivery', 'Morning'), 'dining', 'diet', 'Vegetarian');
+let prefRequest = {};
+const tierLabels = { request: 'This order', category: 'Category', global: 'Everything' };
+const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+prefCategory.innerHTML = CATEGORIES.map(c => `<option value="${c}">${c[0].toUpperCase() + c.slice(1)}</option>`).join('');
+prefKey.innerHTML = prefKeys.map(k => `<option value="${k}">${prefLabels[k]}</option>`).join('');
+
+function renderPrefs() {
+  const category = prefCategory.value;
+  const request = prefRequest[category] || {};
+  const resolved = resolvePreferences(prefRepo, category, request);
+  const rows = Object.entries(resolved);
+  byId('prefs-table').innerHTML = rows.length
+    ? `<table class="catalog-table" aria-label="Saved preferences"><thead><tr><th>Preference</th><th>Value</th><th>Saved at</th></tr></thead><tbody>${rows.map(([key, entry]) => `<tr><td>${escapeHtml(prefLabels[key] || key)}</td><td>${escapeHtml(entry.value)}</td><td><span class="tier tier-${entry.tier}">${tierLabels[entry.tier]}</span></td></tr>`).join('')}</tbody></table>`
+    : '<p class="note">Nothing saved for this category yet.</p>';
+  const { slice, bytes } = promptSlice(prefRepo, category, request);
+  byId('prefs-slice').textContent = slice;
+  byId('prefs-bytes').textContent = `${bytes} bytes, under the 500 byte limit.`;
+  const card = buildReviewCard({ repo: prefRepo, category, items: SAMPLE_ITEMS[category], request });
+  const formatter = value => money(value / 100);
+  byId('prefs-card').innerHTML = `<div class="review-card ${card.status === 'review_required' ? 'is-review' : 'is-blocked'}">
+    <div class="review-head"><strong>${card.status === 'review_required' ? 'Ready for your review' : 'Stopped: over the spending cap'}</strong><span>${formatter(card.total_minor)} of ${formatter(card.cap_minor)} cap</span></div>
+    <ul class="review-lines">${card.lines.map(l => `<li><span>${escapeHtml(l.name)} x ${l.qty}</span><span>${formatter(l.line_minor)}</span></li>`).join('')}</ul>
+    <ul class="review-gates">${card.gates.map(g => `<li>${g.pass ? 'Passed' : 'Needs you'}: ${escapeHtml(g.name)}${g.note ? ` (${escapeHtml(g.note)})` : ''}</li>`).join('')}</ul>
+    <p class="note">Spent so far: ${formatter(card.spend_minor)}. Checkout opens as a link and never submits on its own.</p></div>`;
+}
+
+function savePref(scope) {
+  const value = prefValue.value.trim();
+  if (!value) { prefValue.focus(); return; }
+  const category = prefCategory.value;
+  if (scope === 'request') prefRequest = { ...prefRequest, [category]: { ...(prefRequest[category] || {}), [prefKey.value]: value } };
+  else prefRepo = setPreference(prefRepo, scope === 'global' ? null : category, prefKey.value, value);
+  prefValue.value = '';
+  renderPrefs();
+}
+
+prefCategory.addEventListener('change', renderPrefs);
+byId('prefs-save-category').addEventListener('click', () => savePref('category'));
+byId('prefs-save-global').addEventListener('click', () => savePref('global'));
+byId('prefs-save-request').addEventListener('click', () => savePref('request'));
+prefValue.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); savePref('category'); } });
+byId('prefs-verify').addEventListener('click', () => {
+  const result = dryRunAll(prefRepo, { request: prefRequest });
+  byId('prefs-verify-output').innerHTML = `<p class="note">${result.ok ? 'All seven categories passed' : 'A category failed'}. Total spent: ${money(result.spent_minor / 100)}.</p>
+    <table class="catalog-table" aria-label="Zero-spend check results"><thead><tr><th>Category</th><th>Review card</th><th>Spent</th><th>Agent note</th><th>Result</th></tr></thead><tbody>${result.rows.map(r => `<tr><td>${escapeHtml(r.category)}</td><td>${r.status === 'review_required' ? 'Ready' : 'Over cap'}</td><td>${money(r.spend_minor / 100)}</td><td>${r.slice_bytes} B</td><td>${r.ok ? 'Pass' : 'Fail'}</td></tr>`).join('')}</tbody></table>`;
+});
+renderPrefs();

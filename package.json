@@ -14,7 +14,7 @@
   "devDependencies": {
     "vite": "^6.4.3"
   },
-  "description": "Geography-adaptive parallel commerce & booking orchestrator with zero-image search, local SQLite mandate gate, checkout handoff, and crash-safe reconciliation",
+  "description": "Geography-adaptive parallel commerce and booking orchestrator with a structured preference repository, zero-image search, local SQLite mandate gate, review-gated checkout and crash-safe reconciliation",
   "license": "MIT",
   "engines": {
     "node": ">=22.13.0"

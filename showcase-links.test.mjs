@@ -14,3 +14,17 @@ test('each connected tool has a demo and a public source link', () => {
   }
   assert.equal(cards.length, 6);
 });
+
+test('the showcase and docs describe the preference repository without private wording', () => {
+  const page = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+  const readme = readFileSync(new URL('./README.md', import.meta.url), 'utf8');
+  assert.match(page, /id="select-prefs"/);
+  assert.match(page, /seven kinds of purchase/);
+  assert.match(readme, /web_state\.json/);
+  assert.match(readme, /under 500 bytes/);
+  const banned = /mkm-cloud|mkm-pc|agy-|#memory|#council|Dual Token Bank|Option A|shared_watch|owner_locked|Stage 2|Tier-[12]|Wispr|linkedin/i;
+  assert.equal(banned.test(page) || /\bMKM\b/.test(page), false);
+  assert.equal(banned.test(readme) || /\bMKM\b/.test(readme), false);
+  assert.match(page, /\?v=20261227/);
+  assert.equal(/\?v=2026122[0-6]/.test(page), false);
+});
