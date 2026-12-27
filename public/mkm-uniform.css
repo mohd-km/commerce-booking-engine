@@ -562,3 +562,42 @@ section > h2, section > .container > h2, section > div > h2, section > .section-
   :is(.hero, .hero-inner, .hero-copy, .hero-left, .hero-text, section:first-of-type) :is(.hero-subtitle, .hero-lead, .hero-desc, .hero-sub, h1 + p) { font-size: 15px !important; }
   section > h2, section > .container > h2, section > div > h2, section > .section-head h2, section > .section-header h2, section > .container > .section-head h2, section > .container > .section-header h2, .section-head h2, .section-header h2, .sec-head h2 { font-size: 20px !important; }
 }
+
+/* 7b. Specificity & Cross-Site Parity Overrides (28 Dec 2026) */
+:is(#surfaces, #connected-tools, #open-source) .section-head h2,
+:is(#surfaces, #connected-tools, #open-source) .section-header h2,
+:is(#surfaces, #connected-tools) > div > h2,
+:is(#surfaces, #connected-tools) > .container > h2,
+:is(.oss-copy, .os-copy, .showcase-heading) h2,
+#connected-tools h2,
+#open-source h2 {
+  font-family: 'Caudex', Georgia, serif !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  font-style: normal !important;
+}
+:is(#surfaces, #connected-tools, #open-source) :is(.section-sub, .section-desc, .section-lead, .sec-sub, .sec-desc),
+.showcase-heading p {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  font-style: normal !important;
+}
+.showcase-hero .hero-thesis {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  font-style: normal !important;
+}
+@media (max-width: 640px) {
+  .showcase-hero .hero-thesis { font-size: 15px !important; }
+  :is(#surfaces, #connected-tools, #open-source) .section-head h2,
+  :is(#surfaces, #connected-tools, #open-source) .section-header h2,
+  :is(#surfaces, #connected-tools) > div > h2,
+  :is(#surfaces, #connected-tools) > .container > h2,
+  :is(.oss-copy, .os-copy, .showcase-heading) h2,
+  #connected-tools h2,
+  #open-source h2 { font-size: 20px !important; }
+}
