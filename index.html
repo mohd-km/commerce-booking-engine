@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IN">
 <head>
-  <link rel="icon" type="image/png" href="/favicon.png?v=20261224" />
+  <link rel="icon" type="image/png" href="/favicon.png?v=20261227" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare grocery prices after delivery fees, check a quote against your limit and recover a missing booking confirmation in a demo.">
@@ -11,10 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>Agentic Commerce &amp; Booking Engine</title>
   <script type="module" src="/src/main.js"></script>
-  <link rel="stylesheet" href="/mkm-topbar.css?v=20261224" />
-  <link rel="stylesheet" href="/mkm-typography.css?v=20261224" />
-  <link rel="stylesheet" href="/mkm-uniform.css?v=20261225" />
-  <script src="/mkm-uniform-nav.js?v=20261225" defer></script>
+  <link rel="stylesheet" href="/mkm-topbar.css?v=20261227" />
+  <link rel="stylesheet" href="/mkm-typography.css?v=20261227" />
+  <link rel="stylesheet" href="/mkm-uniform.css?v=20261227" />
+  <script src="/mkm-uniform-nav.js?v=20261227" defer></script>
 </head>
 <body>
   <header class="mkm-topbar">
@@ -44,7 +44,7 @@
     <div class="showcase-hero">
       <div>
         <h1>Agentic Commerce &amp; Booking Engine</h1>
-        <p class="hero-thesis">Agentic Commerce &amp; Booking Engine compares the full price of buying from one store or splitting an order, including delivery fees and the minimum saving you set. It checks the latest quote against your budget before checkout and looks for the original receipt before retrying an interrupted booking. You make the payment yourself.</p>
+        <p class="hero-thesis">Agentic Commerce &amp; Booking Engine compares the full price of buying from one store or splitting an order, including delivery fees and the minimum saving you set. It keeps your saved preferences for seven kinds of purchase in one small file, separate from your spending record, and hands you a review card before any checkout. It checks the latest quote against your budget and looks for the original receipt before retrying an interrupted booking. You make the payment yourself.</p>
         <a class="showcase-button" href="#prototype">Try the prototype</a>
       </div>
       <aside class="hero-ledger" aria-labelledby="sample-commerce-run">
@@ -60,7 +60,7 @@
     <section id="prototype" data-mkm-section aria-labelledby="prototype-title" class="showcase-section">
       <div class="showcase-heading">
         <h2 id="prototype-title">Interactive Prototype</h2>
-        <p>Use sample prices and reservations to compare delivery fees, try a spending limit or resume an interrupted booking. Turn on Peak hours to see how fees affect the cost of splitting an order.</p>
+        <p>Use sample prices and reservations to compare delivery fees, try a spending limit, resume an interrupted booking or review saved preferences before checkout. Turn on Peak hours to see how fees affect the cost of splitting an order.</p>
       </div>
       <div class="device-frame">
         <div class="device-chrome" aria-hidden="true">
@@ -74,6 +74,7 @@
             <button type="button" role="tab" id="select-mandate" aria-controls="mandate" aria-selected="false" tabindex="-1">Mandate</button>
             <button type="button" role="tab" id="select-booking" aria-controls="booking" aria-selected="false" tabindex="-1">Booking</button>
             <button type="button" role="tab" id="select-trace" aria-controls="trace" aria-selected="false" tabindex="-1">Parallel Trace</button>
+            <button type="button" role="tab" id="select-prefs" aria-controls="prefs" aria-selected="false" tabindex="-1">Preferences</button>
           </div>
           <section id="basket" class="demo-section" role="tabpanel" aria-labelledby="select-basket">
       <div class="section-head">
@@ -203,6 +204,52 @@
       <details>
         <summary>How parallel search stays fast and safe</summary>
         <p>Check the delivery area first. Compare a store that reports an item sold out with one that never returns a price. Only the first result tells you anything about stock.</p>
+      </details>
+    </section>
+    <section id="prefs" class="demo-section" role="tabpanel" aria-labelledby="select-prefs" hidden>
+      <div class="section-head">
+        <div>
+          <h2 id="prefs-title">Saved preferences and checkout review</h2>
+          <p>Pick a category, change what is saved for it, then see the short note the agent reads and the review card you approve. Nothing here spends money.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="panel">
+          <h3>Preference repository</h3>
+          <label class="scenario-label" for="prefs-category">Category</label>
+          <select id="prefs-category"></select>
+          <div id="prefs-table" aria-live="polite"></div>
+          <div class="pref-edit">
+            <label class="scenario-label" for="prefs-key">Preference</label>
+            <select id="prefs-key"></select>
+            <label class="scenario-label" for="prefs-value">Value</label>
+            <input id="prefs-value" type="text" maxlength="40" autocomplete="off" placeholder="Type a value">
+            <div class="pref-buttons" role="group" aria-label="Where to save">
+              <button type="button" id="prefs-save-category" class="primary">Save for category</button>
+              <button type="button" id="prefs-save-global">Save for everything</button>
+              <button type="button" id="prefs-save-request">Only this order</button>
+            </div>
+          </div>
+          <p class="note">Order of precedence: this order, then the category, then your global default. Spending totals are never stored here.</p>
+        </article>
+        <article class="panel">
+          <h3>What the agent reads</h3>
+          <pre id="prefs-slice" class="slice" aria-live="polite"></pre>
+          <p class="note" id="prefs-bytes"></p>
+          <h3>Checkout review</h3>
+          <div id="prefs-card" aria-live="polite"></div>
+        </article>
+      </div>
+      <div class="panel verify-panel">
+        <div class="verify-head">
+          <h3>Zero-spend check</h3>
+          <button type="button" id="prefs-verify" class="primary">Check all categories</button>
+        </div>
+        <div id="prefs-verify-output" aria-live="polite"></div>
+      </div>
+      <details>
+        <summary>How the repository is kept</summary>
+        <p>Preferences live in one small file with seven categories. The spending ledger is a separate database, so a slice for the agent never carries amounts spent. Each slice stays under 500 bytes by dropping the broadest defaults first.</p>
       </details>
     </section>
         </div>

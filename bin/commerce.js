@@ -6,6 +6,8 @@ import state from '../lib/state.cjs';
 import { compareCatalogs } from '../lib/catalog.js';
 import { buildOperationKey, orchestrateCommerce } from '../lib/orchestrator.js';
 import { compareBasket } from '../src/engine.js';
+import { CATEGORIES, buildReviewCard, dryRunAll, promptSlice, removePreference, resolvePreferences, SAMPLE_ITEMS, setPreference } from '../lib/preferences.js';
+import { loadRepository, saveRepository } from '../lib/preference-store.js';
 
 const { CommerceState } = state;
 const [command = 'help', ...args] = process.argv.slice(2);
@@ -52,6 +54,31 @@ function parseOrchestrateFlags(argv) {
   return opts;
 }
 
+function prefs(argv) {
+  const [action, ...rest] = argv;
+  const repo = loadRepository();
+  const override = list => Object.fromEntries(list.filter(item => item.includes('=')).map(item => [item.slice(0, item.indexOf('=')), item.slice(item.indexOf('=') + 1)]));
+  if (action === 'set') {
+    const [scope, key, ...value] = rest;
+    if (!scope || !key || !value.length) throw Error('Usage: commerce prefs set <category|global> <key> <value>');
+    const file = saveRepository(setPreference(repo, scope === 'global' ? null : scope, key, value.join(' ')));
+    return { saved: file, category: scope, key };
+  }
+  if (action === 'unset') {
+    const [scope, key] = rest;
+    if (!scope || !key) throw Error('Usage: commerce prefs unset <category|global> <key>');
+    return { saved: saveRepository(removePreference(repo, scope === 'global' ? null : scope, key)), category: scope, key };
+  }
+  if (action === 'get') return { category: rest[0], preferences: resolvePreferences(repo, rest[0], override(rest.slice(1))) };
+  if (action === 'slice') return promptSlice(repo, rest[0], override(rest.slice(1)));
+  if (action === 'review') {
+    const category = rest[0];
+    return buildReviewCard({ repo, category, items: SAMPLE_ITEMS[category], request: override(rest.slice(1)) });
+  }
+  if (action === 'verify') return dryRunAll(repo);
+  throw Error(`Usage: commerce prefs set|unset|get|slice|review|verify (categories: ${CATEGORIES.join(', ')})`);
+}
+
 function withStore() {
   const store = new CommerceState(dbFile);
   try {
@@ -74,12 +101,14 @@ try {
   if (command === 'help') {
     console.log('commerce setup | status | demo | compare <query> | basket [qty,qty,qty,qty] [--peak]\n'
       + 'commerce orchestrate --mode <quick|shop|book|food> --items "milk, rice" [--country IN|US|UK|AE|EU] [--city ...] [--postal ...] [--config regions.json] [--dry-run]\n'
+      + 'commerce prefs set <category|global> <key> <value> | unset | get <category> | slice <category> | review <category> | verify\n'
       + 'commerce op-key <site> <summary> [amount] [date]\n'
       + 'commerce create-run | record-mandate | revoke | reserve | reconcile <request.json>\n'
-      + 'Env: COMMERCE_DB (SQLite path), COMMERCE_CONFIG (regions JSON), COMMERCE_APPROVAL_WEBHOOK (https:// endpoint).');
+      + 'Env: COMMERCE_DB (SQLite path), COMMERCE_WEB_STATE (preference file), COMMERCE_CONFIG (regions JSON), COMMERCE_APPROVAL_WEBHOOK (https:// endpoint).');
   } else {
     let result;
     if (command === 'compare') result = await compareCatalogs(args.join(' '));
+    else if (command === 'prefs') result = prefs(args);
     else if (command === 'orchestrate') result = await orchestrateCommerce(parseOrchestrateFlags(args));
     else if (command === 'op-key') {
       const [site, summary, amount = '', date = ''] = args;
