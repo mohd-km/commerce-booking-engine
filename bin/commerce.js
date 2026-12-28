@@ -98,7 +98,7 @@ function withStore() {
 }
 
 try {
-  if (command === 'help') {
+  if (command === 'help' || command === '--help' || command === '-h') {
     console.log('commerce setup | status | demo | compare <query> | basket [qty,qty,qty,qty] [--peak]\n'
       + 'commerce orchestrate --mode <quick|shop|book|food> --items "milk, rice" [--country IN|US|UK|AE|EU] [--city ...] [--postal ...] [--config regions.json] [--dry-run]\n'
       + 'commerce prefs set <category|global> <key> <value> | unset | get <category> | slice <category> | review <category> | verify\n'
