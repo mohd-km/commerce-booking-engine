@@ -12,7 +12,7 @@ test('each connected tool has a demo and a public source link', () => {
     assert.match(card, /class="mkm-view"/);
     assert.match(card, /class="mkm-gh-link" href="https:\/\/github\.com\/mohd-km(?:\/[a-z-]+|\?tab=repositories&amp;type=public)" target="_blank" rel="noopener noreferrer">\s*<svg width="15" height="15"[^>]*aria-hidden="true">.*<\/svg>\s*<span>GitHub<\/span>\s*<\/a>/);
   }
-  assert.equal(cards.length, 6);
+  assert.equal(cards.length, 7);
 });
 
 test('the showcase and docs describe the preference repository without private wording', () => {
@@ -27,4 +27,10 @@ test('the showcase and docs describe the preference repository without private w
   assert.equal(banned.test(readme) || /\bMKM\b/.test(readme), false);
   assert.match(page, /\?v=20261227/);
   assert.equal(/\?v=2026122[0-6]/.test(page), false);
+  assert.match(readme, /## Quickstart/);
+  assert.match(readme, /## Configuration/);
+  assert.equal(/\u2014/.test(readme) || /\u2014/.test(page), false);
+  assert.equal(/!/.test(readme.replace(/!\[[^\]]*\]\([^)]+\)/g, '')), false);
+  assert.equal(/markdown files/i.test(readme) || /markdown files/i.test(page), false);
+  assert.equal(/job search|resume spam|cold-outreach/i.test(readme), false);
 });
