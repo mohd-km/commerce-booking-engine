@@ -25,7 +25,8 @@
   "exports": {
     ".": "./lib/state.cjs",
     "./catalog": "./lib/catalog.js",
-    "./orchestrator": "./lib/orchestrator.js"
+    "./orchestrator": "./lib/orchestrator.js",
+    "./integrations": "./lib/integrations.js"
   },
   "files": [
     "bin/",
